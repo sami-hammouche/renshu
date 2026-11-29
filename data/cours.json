@@ -1,0 +1,416 @@
+{
+  "_info": "Fiches de cours de Renshū. Une fiche par chapitre (même code que dans questions.json). Dans chaque point : <b>, <i>, <code> autorisés. \"annale\": true = déjà tombé à une interro.",
+  "fiches": {
+    "04": {
+      "intro": "Comment un attaquant progresse dans un réseau, et comment le découper pour le bloquer.",
+      "sections": [
+        {
+          "title": "L'attaque APT (Advanced Persistent Threat)",
+          "points": [
+            {
+              "text": "APT = <b>Advanced Persistent Threat</b> : une attaque en plusieurs phases, sur un temps moyen ou long."
+            },
+            {
+              "text": "Les 4 phases, <b>dans l'ordre</b> : reconnaissance → attaque initiale → élévation de privilèges et mouvements latéraux → exfiltration."
+            },
+            {
+              "text": "<b>Reconnaissance</b> : l'attaquant choisit ses cibles dans le réseau et les personnes à viser."
+            },
+            {
+              "text": "L'attaquant entre souvent par un <b>poste faible</b> : un poste utilisateur sans privilèges ou le poste d'un sous-traitant, rarement directement par un serveur critique."
+            },
+            {
+              "text": "Ensuite il <b>élève ses privilèges</b> : grâce aux données trouvées (fichiers, mails, partages) ou à des failles exploitables en local."
+            }
+          ]
+        },
+        {
+          "title": "Le mouvement latéral (rebond)",
+          "points": [
+            {
+              "text": "L'attaquant déjà dans le SI se <b>déplace</b> vers d'autres postes ou serveurs, pour atteindre les données critiques et rester dans le SI même si une machine est nettoyée."
+            },
+            {
+              "text": "Les moyens utilisés : <b>détournement de fonctionnalités légitimes</b> (ssh, rdp, smb, difficiles à repérer), <b>exploitation de vulnérabilités ou de mauvaises configurations</b> (mots de passe par défaut, clés ssh non protégées), <b>ingénierie sociale</b>."
+            },
+            {
+              "text": "Ces techniques sont répertoriées dans la matrice <b>MITRE ATT&amp;CK</b>, qui a une catégorie dédiée aux déplacements latéraux."
+            },
+            {
+              "text": "Les <b>3 actions les plus efficaces</b> contre le mouvement latéral : 1) appliquer les correctifs, en priorité les failles <b>RCE</b> (Remote Code Execution) ; 2) <b>segmenter le réseau</b> en n'autorisant que les connexions utiles ; 3) <b>segmenter les droits</b> (exemple du cours : modèle N-tier de Microsoft)."
+            },
+            {
+              "text": "Exemple du TP sécurité : avec seulement le mot de passe d'un utilisateur sur C1, le pirate devient root sur C1 puis rebondit vers C2 et S3. C'est exactement le schéma attaque initiale → élévation de privilèges → mouvement latéral."
+            }
+          ]
+        },
+        {
+          "title": "Segmentation réseau et moindre privilège",
+          "points": [
+            {
+              "text": "<b>Moindre privilège</b> : seules les entités qui en ont vraiment besoin ont accès à une ressource. Appliqué au réseau, on le découpe en zones."
+            },
+            {
+              "text": "<b>Segmenter</b> = découper le réseau en sous-réseaux (zones) isolés les uns des autres, puis <b>contrôler les flux</b> entre eux."
+            },
+            {
+              "text": "<b>Réseau à plat</b> = danger : un poste compromis, et tout le SI l'est."
+            },
+            {
+              "text": "Un réseau segmenté mais <b>non filtré ne sert à rien</b>."
+            },
+            {
+              "text": "Techniques : <b>VLAN</b> (réseaux virtuels sur les switchs, plusieurs VLAN isolés sur le même switch) et <b>pare-feu</b> (filtre les flux selon les IP et les ports source et destination)."
+            }
+          ]
+        },
+        {
+          "title": "La DMZ",
+          "points": [
+            {
+              "text": "DMZ = <b>zone démilitarisée</b>.",
+              "annale": true
+            },
+            {
+              "text": "Elle contient les machines <b>directement joignables depuis internet</b> (serveur web, mail…).",
+              "annale": true
+            },
+            {
+              "text": "Ses machines <b>n'ont pas accès au réseau local</b> : si le serveur web est piraté, le pirate reste coincé dans la DMZ.",
+              "annale": true
+            },
+            {
+              "text": "Elle n'a d'intérêt que si les flux entre la DMZ et le réseau interne sont <b>filtrés</b>."
+            },
+            {
+              "text": "Piège : DICP n'est pas un « mode » d'accès, une DMZ n'a rien à voir avec les « modes DIC ou P »."
+            }
+          ]
+        },
+        {
+          "title": "Proxy et reverse proxy",
+          "points": [
+            {
+              "text": "<b>Proxy (mandataire)</b> = contrôle ce qui <b>sort</b> : les clients internes passent par lui pour joindre les serveurs externes."
+            },
+            {
+              "text": "Le proxy travaille au <b>niveau application</b> : il filtre les sites (liste blanche ou noire), nettoie les données reçues (antivirus), journalise et authentifie."
+            },
+            {
+              "text": "<b>Reverse proxy</b> = contrôle ce qui <b>entre</b> : les clients externes passent par lui pour joindre un serveur web interne. Il protège un serveur fragile, filtre les requêtes et peut demander une authentification."
+            },
+            {
+              "text": "Pare-feu ≠ proxy : le pare-feu filtre les IP et les ports, le proxy comprend le contenu applicatif (HTTP)."
+            }
+          ]
+        }
+      ]
+    },
+    "05": {
+      "intro": "Comment un poste obtient automatiquement son adresse IP et sa configuration réseau.",
+      "sections": [
+        {
+          "title": "À quoi sert DHCP",
+          "points": [
+            {
+              "text": "DHCP = <b>Dynamic Host Configuration Protocol</b> : il fournit des adresses IP dynamiques aux machines d'un réseau.",
+              "annale": true
+            },
+            {
+              "text": "Le serveur donne : l'<b>adresse IP</b>, le <b>masque</b>, le <b>routeur par défaut</b>, les <b>DNS récursifs</b> et le <b>domaine DNS local</b>."
+            },
+            {
+              "text": "Avantages : configuration centralisée, moins d'erreurs et de conflits d'IP, plan d'adressage facile à modifier, moins de travail d'administration."
+            }
+          ]
+        },
+        {
+          "title": "Le processus initial : DORA (4 étapes)",
+          "points": [
+            {
+              "text": "<b>D</b>ISCOVER (le client cherche un serveur) → <b>O</b>FFER (chaque serveur propose une adresse) → <b>R</b>EQUEST (le client choisit une offre) → <b>A</b>CK (le serveur choisi confirme)."
+            },
+            {
+              "text": "Le DISCOVER part de <code>0.0.0.0</code> vers <code>255.255.255.255</code>, MAC destination <code>ff:ff:ff:ff:ff:ff</code> : il s'adresse à tous les serveurs."
+            },
+            {
+              "text": "Paquets <b>forcément diffusés (broadcast)</b> : <b>DISCOVER et REQUEST</b>.",
+              "annale": true
+            },
+            {
+              "text": "Le REQUEST est envoyé par le client, en broadcast : il s'adresse au serveur choisi <b>et</b> aux serveurs non choisis, pour leur dire que leur offre est refusée.",
+              "annale": true
+            },
+            {
+              "text": "Pourquoi 4 étapes et pas 3 ? L'ACK protège contre la perte du REQUEST : le client n'a le droit d'utiliser l'IP <b>qu'après l'ACK</b>."
+            },
+            {
+              "text": "Le <b>Transaction Id</b> permet au client de reconnaître la réponse qui correspond à sa requête.",
+              "annale": true
+            },
+            {
+              "text": "Plusieurs serveurs DHCP sur le même réseau, c'est prévu (tolérance de panne) : le client reçoit plusieurs OFFER et n'en garde qu'une."
+            }
+          ]
+        },
+        {
+          "title": "Le bail",
+          "points": [
+            {
+              "text": "Le bail est accordé pour une <b>durée limitée</b> (pluriel : des baux). Dans l'OFFER : <i>lease time</i> = durée, <i>server identifier</i> = IP du serveur, <i>your client IP address</i> = IP proposée."
+            },
+            {
+              "text": "Renouvellement à la <b>moitié</b> de la durée : REQUEST puis ACK, en unicast entre l'IP du client et celle du serveur (le client a déjà une IP source)."
+            }
+          ]
+        },
+        {
+          "title": "Réservation : toujours la même IP",
+          "points": [
+            {
+              "text": "<b>Oui</b>, c'est possible : on l'indique dans la <b>configuration du serveur</b>, qui reconnaît la machine grâce à son <b>adresse MAC</b>.",
+              "annale": true
+            },
+            {
+              "text": "L'adresse lui est réservée : aucune autre machine ne peut l'avoir. Pièges : les modes « Manny », « TARDIS », « REALLOCATE » n'existent pas.",
+              "annale": true
+            }
+          ]
+        },
+        {
+          "title": "L'agent relais DHCP",
+          "points": [
+            {
+              "text": "Nécessaire car les broadcasts <b>ne traversent pas les routeurs</b> : le relais transmet la demande au serveur situé sur un autre réseau."
+            },
+            {
+              "text": "Il met <b>son IP côté client</b> dans le champ <i>Relay agent IP address</i> : le serveur sait ainsi sur quel réseau attribuer l'adresse."
+            },
+            {
+              "text": "Entre relais et serveur, tout passe en <b>unicast</b> ; le serveur répond au relais, qui retransmet au client. Le serveur reconnaît toujours le client par sa MAC, présente dans le paquet DHCP."
+            }
+          ]
+        }
+      ]
+    },
+    "06": {
+      "intro": "Les adresses IPv6, leurs types, et comment une machine se configure seule.",
+      "sections": [
+        {
+          "title": "Écriture des adresses",
+          "points": [
+            {
+              "text": "128 bits, en <b>8 groupes de 16 bits</b> en hexadécimal (un chiffre hexa = 4 bits)."
+            },
+            {
+              "text": "On supprime les zéros en tête d'un groupe, et <code>::</code> remplace une suite de groupes nuls, <b>une seule fois</b> par adresse."
+            },
+            {
+              "text": "Adresse valide : au plus 4 chiffres par groupe, seulement 0-9 et a-f, 8 groupes (ou moins avec un seul <code>::</code>).",
+              "annale": true
+            },
+            {
+              "text": "Forme canonique : minuscules, zéros de tête supprimés, <code>::</code> sur la plus longue suite de zéros (la plus à gauche si égalité), crochets si on ajoute un port."
+            },
+            {
+              "text": "Piège de forme : <code>f02::1:ffc0:ffee</code> est une adresse valide (<code>f02</code> = <code>0f02</code>) mais ce <b>n'est pas</b> une adresse multicast : le multicast commence par <code>ff</code> (<code>ff02::…</code>). <i>(TD IPv6)</i>"
+            }
+          ]
+        },
+        {
+          "title": "Les adresses à connaître",
+          "points": [
+            {
+              "text": "<code>::1</code> = <b>bouclage</b> (comme 127.0.0.1) : toute machine IPv6 l'a, et elle ne permet pas de joindre les autres machines.",
+              "annale": true
+            },
+            {
+              "text": "<code>fe80::</code> = <b>lien local</b> : choisie <b>automatiquement</b> par le poste, <b>pas routable</b> (ni sur internet ni sur nos réseaux internes), <b>durée de vie infinie</b>.",
+              "annale": true
+            },
+            {
+              "text": "<code>2000::/3</code> = adresses globales, uniques sur internet (commencent par 2 ou 3). <code>ff</code> = multicast."
+            },
+            {
+              "text": "<code>2001:db8::/32</code> = documentation ; <code>fec0::/10</code> = anciennes adresses « localement restreintes » (équivalent des IP privées, obsolètes) ; <code>2002::/16</code> = 6to4."
+            },
+            {
+              "text": "Pas de broadcast en IPv6 : il est remplacé par le <b>multicast</b> (ex. <code>ff02::1</code> = tous les nœuds)."
+            }
+          ]
+        },
+        {
+          "title": "Préfixes et calcul de réseau",
+          "points": [
+            {
+              "text": "Structure : préfixe global (souvent 48 bits, donné par le FAI) + sous-réseau (souvent 16 bits) + identifiant d'interface (<b>64 bits</b>)."
+            },
+            {
+              "text": "Méthode : /n fixe n/4 chiffres hexa. Ex. <code>/56</code> → 14 chiffres fixés : <code>2001:0db8:0001:a0</code>, le 4e groupe va de <code>a000</code> à <code>a0ff</code>.",
+              "annale": true
+            },
+            {
+              "text": "Dernière adresse = tout à f après le préfixe ; première machine = réseau + 1 ; nombre de /64 = 2<sup>64−n</sup> (ex. /60 → 16 réseaux /64).",
+              "annale": true
+            },
+            {
+              "text": "Piège : réécris les groupes abrégés avec leurs zéros (<code>a08</code> = <code>0a08</code>, donc hors de <code>a000–a0ff</code>)."
+            }
+          ]
+        },
+        {
+          "title": "Découverte de voisins (NDP) et DAD",
+          "points": [
+            {
+              "text": "<b>NDP</b> (Neighbor Discovery Protocol) joue le <b>même rôle qu'ARP</b> en IPv4 : trouver l'adresse MAC d'un voisin.",
+              "annale": true
+            },
+            {
+              "text": "Messages ICMPv6 : sollicitation de voisin (<b>NS</b>) et annonce de voisin (<b>NA</b>), envoyés en multicast, pas en broadcast."
+            },
+            {
+              "text": "<b>DAD</b> = <b>Duplicate Address Detection</b> : vérifie que personne n'utilise déjà l'adresse, avant qu'elle devienne « préférée ».",
+              "annale": true
+            },
+            {
+              "text": "DAD <b>utilise NDP</b>. Utile car en autoconfiguration c'est la machine qui choisit elle-même son IP. Piège : « Detect And Distribute » n'existe pas.",
+              "annale": true
+            }
+          ]
+        },
+        {
+          "title": "Autoconfiguration et durée de vie",
+          "points": [
+            {
+              "text": "Trois façons d'avoir une IP : statique, <b>DHCPv6</b> (avec état, poste identifié par son DUID), <b>autoconfiguration sans état</b> (avec le préfixe annoncé par le routeur)."
+            },
+            {
+              "text": "Étapes : 1) adresse lien local + DAD ; 2) <b>Router Advertisement</b> (ICMPv6, envoyé à <code>ff02::1</code>) qui donne le préfixe, le MTU, parfois les DNS ; 3) la machine choisit son IP. Le routeur par défaut est l'adresse source de l'annonce (une <code>fe80::</code>)."
+            },
+            {
+              "text": "Une interface a normalement <b>plusieurs IPv6</b> : lien local, globale (fin construite avec la MAC), globale <i>temporary</i> (fin aléatoire, pour la vie privée)."
+            },
+            {
+              "text": "<i>preferred_lft</i> à 0 → adresse <b>dépréciée</b> (plus utilisée pour les nouvelles connexions) ; <i>valid_lft</i> à 0 → adresse supprimée. <code>::1</code> et lien local : durée infinie."
+            },
+            {
+              "text": "Identifiant construit avec la MAC (EUI-64) : on coupe la MAC en deux, on insère <code>ff:fe</code> au milieu et on inverse le 7e bit. Ex. MAC <code>24:77:03:08:f5:28</code> → <code>2677:3ff:fe08:f528</code> (24 devient 26). <i>(TD IPv6)</i>"
+            },
+            {
+              "text": "Avec l'autoconfiguration sans état, le Router Advertisement suffit : <b>pas besoin de serveur DHCPv6</b> pour que les postes aient une adresse. <i>(TD IPv6)</i>"
+            }
+          ]
+        }
+      ]
+    },
+    "07": {
+      "intro": "Définir ce qu'il faut protéger, et à quel point.",
+      "sections": [
+        {
+          "title": "Les critères DICP",
+          "points": [
+            {
+              "text": "<b>D</b>isponibilité : l'information est accessible au moment voulu par les personnes autorisées.",
+              "annale": true
+            },
+            {
+              "text": "<b>I</b>ntégrité : l'information est exacte, complète, modifiable seulement par les personnes autorisées.",
+              "annale": true
+            },
+            {
+              "text": "<b>C</b>onfidentialité : l'accès est limité aux personnes habilitées. Piège : C n'est <b>ni Chiffrement, ni Cryptage, ni Cohérence</b>.",
+              "annale": true
+            },
+            {
+              "text": "<b>P</b>reuve : on peut prouver qui a accédé à l'information, qui l'a modifiée et quand.",
+              "annale": true
+            }
+          ]
+        },
+        {
+          "title": "Utiliser DICP",
+          "points": [
+            {
+              "text": "Les besoins DICP se définissent <b>par actif et par contexte métier</b>, jamais par la technologie : deux systèmes identiques peuvent avoir des profils opposés."
+            },
+            {
+              "text": "Incidents : panne d'une journée → <b>D</b> ; donnée modifiée sans droit → <b>I</b> ; fichier confidentiel publié → <b>C</b> ; impossible de savoir qui a modifié → <b>P</b>."
+            },
+            {
+              "text": "Mesures : redondance (RAID) → D ; sauvegardes → restaurer après une perte ; chiffrement → C ; journalisation des accès → P."
+            }
+          ]
+        },
+        {
+          "title": "Politique de sécurité et valeurs",
+          "points": [
+            {
+              "text": "La sécurité informatique, c'est d'abord une <b>politique de sécurité</b> pour garantir la pérennité de l'entreprise ; les outils (pare-feu, antivirus…) servent à l'appliquer."
+            },
+            {
+              "text": "Elle commence par déterminer les <b>valeurs</b> de l'entreprise, puis réduit le risque jusqu'à un <b>niveau acceptable</b> (le risque nul n'existe pas)."
+            },
+            {
+              "text": "Une <b>valeur</b> (« bien essentiel » dans EBIOS) = ce dont la perte mettrait la mission en péril : base clients, résultats de R&amp;D… Question test : « et si ça disparaissait demain matin ? »"
+            },
+            {
+              "text": "Un serveur est en général un <b>actif de soutien</b>, remplaçable, pas une valeur."
+            },
+            {
+              "text": "<b>EBIOS</b> = méthode d'analyse et de gestion des risques, proposée par l'<b>ANSSI</b>."
+            }
+          ]
+        },
+        {
+          "title": "Danger et risque",
+          "points": [
+            {
+              "text": "<b>Risque = danger × probabilité</b> qu'il arrive. Danger et risque ne sont pas synonymes."
+            },
+            {
+              "text": "Un danger très grave mais très improbable (une météorite) = risque faible. Un risque faible n'est pas un risque nul."
+            },
+            {
+              "text": "Les mesures dépendent de l'<b>impact</b> et de la <b>probabilité</b> : probabilité élevée + impact fort = à traiter en priorité."
+            }
+          ]
+        }
+      ]
+    },
+    "bonus": {
+      "intro": "Ce qu'il faut savoir du TP SSH.",
+      "sections": [
+        {
+          "title": "Les fichiers de clés",
+          "points": [
+            {
+              "text": "<code>known_hosts</code> (sur le <b>client</b>) : clés <b>publiques</b> des <b>serveurs</b> SSH déjà connus. C'est le modèle <b>TOFU</b> (Trust On First Use).",
+              "annale": true
+            },
+            {
+              "text": "<code>authorized_keys</code> (sur le <b>serveur</b>) : clés <b>publiques</b> des <b>clients</b> autorisés à se connecter."
+            },
+            {
+              "text": "Piège : on ne stocke jamais de clé <b>privée</b> ou « secrète » dans ces fichiers.",
+              "annale": true
+            }
+          ]
+        },
+        {
+          "title": "Authentification par clé",
+          "points": [
+            {
+              "text": "<code>ssh-keygen</code> crée un couple clé privée / clé publique ; la clé privée reste sur le client, protégée par une <b>passphrase</b>."
+            },
+            {
+              "text": "Dans <code>authorized_keys</code>, on peut limiter la commande (<code>command=</code>) ou l'IP d'origine (<code>from=</code>)."
+            },
+            {
+              "text": "<code>ssh -L 60022:IPstation1:22 IPstation2</code> : le port local 60022 mène au port 22 de station1, en passant par station2."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
