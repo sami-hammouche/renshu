@@ -1,0 +1,3480 @@
+{
+  "course": "L3 Informatique - Réseau et sécurité",
+  "chapters": {
+    "04": "Sécurité : segmentation réseau",
+    "05": "DHCP",
+    "06": "IPv6",
+    "07": "Politique de sécurité, risque, DICP",
+    "bonus": "SSH (TP séance 04)"
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "chapter": "04",
+      "source": "Annale (DMZ)",
+      "is_annale": true,
+      "stem": "une DMZ",
+      "note": "Retiens : DMZ = zone démilitarisée qui contient les machines joignables depuis internet, pour limiter le rebond si l'une d'elles est compromise.",
+      "options": [
+        {
+          "text": "contient des machines directement joignables depuis internet",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est la définition du cours : la DMZ héberge les serveurs devant être accessibles depuis internet, et uniquement ceux-ci."
+        },
+        {
+          "text": "contient des machine accessibles dans les modes DIC mais pas dans le mode P",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "DICP sont des critères de sécurité, pas des modes d'accès : piège."
+        },
+        {
+          "text": "est une zone où on applique les critères de sécurité DM",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Inventé."
+        },
+        {
+          "text": "est une zone contenant des machines du réseau internet n'ayant pas accès à internet",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Contradictoire : les machines de la DMZ sont justement exposées à internet."
+        },
+        {
+          "text": "est un zone démilitarisée",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est le sens du sigle DMZ (DeMilitarized Zone)."
+        },
+        {
+          "text": "est une zone sécurisé contenant les serveurs d'authentification du réseau local",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Les serveurs internes ont leur propre zone, pas la DMZ."
+        },
+        {
+          "text": "fonctionnement en mode C uniquement mais en mode DIP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Inventé (mélange avec DICP)."
+        },
+        {
+          "text": "contient les machines d'administration n'ayant accès ni à internet ni au réseau local",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Les administrateurs ont leur propre zone, et ils ont accès aux ports d'administration de toutes les zones."
+        },
+        {
+          "text": "contient des machine accessibles dans le mode P mais pas dans les modes DIC",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "DICP sont des critères de sécurité, pas des modes : piège."
+        },
+        {
+          "text": "contient des machines qui n'ont pas accès au réseau local",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Coché dans les corrigés de ta promo : les machines de la DMZ ne doivent pas pouvoir accéder librement au réseau local, pour limiter le rebond."
+        }
+      ]
+    },
+    {
+      "id": "q002",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Le mouvement latéral (ou rebond) :",
+      "note": "",
+      "options": [
+        {
+          "text": "consiste, pour un attaquant ayant pris pied sur le SI, à se déplacer vers d'autres postes ou serveurs",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est la définition du mouvement latéral."
+        },
+        {
+          "text": "est la première phase d'une attaque, avant la reconnaissance",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Il vient après la reconnaissance et l'attaque initiale."
+        },
+        {
+          "text": "permet à l'attaquant de rester dans le SI même si la compromission d'une machine est détectée",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Compromettre plusieurs machines permet de rester ancré même si une compromission est détectée."
+        },
+        {
+          "text": "désigne le déplacement physique d'un serveur d'une salle à une autre",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        },
+        {
+          "text": "permet d'accéder à des services et des données plus critiques",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "L'un des buts : atteindre des données et services plus critiques."
+        },
+        {
+          "text": "fait partie d'une attaque en plusieurs phases qui se joue sur un temps moyen ou long",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Il s'inscrit dans une attaque en plusieurs phases (APT)."
+        },
+        {
+          "text": "est un protocole de routage concurrent de RIP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        }
+      ]
+    },
+    {
+      "id": "q003",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Les 3 actions les plus efficaces pour se protéger du déplacement latéral sont :",
+      "note": "",
+      "options": [
+        {
+          "text": "appliquer les correctifs de sécurité, prioritairement les failles RCE",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "1re action du cours : les correctifs, en priorité les failles RCE (exécution de code à distance)."
+        },
+        {
+          "text": "passer tout le réseau en IPv6",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        },
+        {
+          "text": "segmenter le réseau en ne permettant que les connexions réellement utiles et pertinentes",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "2e action : segmenter le réseau."
+        },
+        {
+          "text": "la segmentation des droits",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "3e action : segmenter les droits (modèle en niveaux de Microsoft)."
+        },
+        {
+          "text": "mettre en place un réseau à plat pour simplifier la surveillance",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Un réseau à plat facilite justement le mouvement latéral."
+        },
+        {
+          "text": "désactiver le DNS",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        }
+      ]
+    },
+    {
+      "id": "q004",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Un mandataire (proxy) :",
+      "note": "Retiens : le proxy contrôle ce qui sort, le reverse proxy ce qui entre.",
+      "options": [
+        {
+          "text": "permet à un client interne des connexions indirectes à des serveurs externes",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est la définition : le client passe par le proxy pour joindre les serveurs externes."
+        },
+        {
+          "text": "permet à un client externe d'accéder à un serveur WeB interne",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ça, c'est le reverse proxy."
+        },
+        {
+          "text": "peut filtrer les requêtes sortantes (liste blanche ou noire de sites)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le proxy voit les requêtes sortantes, il peut donc les filtrer."
+        },
+        {
+          "text": "peut effectuer un travail de nettoyage sur les données reçues (antivirus, ...)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Les données reçues passent par lui avant d'arriver au client."
+        },
+        {
+          "text": "permet la journalisation des requêtes et l'authentification",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Avantages cités par le cours : journalisation et authentification."
+        },
+        {
+          "text": "travaille au niveau de la couche liaison",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "La couche liaison, ce sont les adresses MAC : sans rapport."
+        },
+        {
+          "text": "travaille au niveau application",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le proxy comprend le contenu applicatif (HTTP, pages, fichiers)."
+        }
+      ]
+    },
+    {
+      "id": "q005",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Un attaquant prend souvent pied sur un SI :",
+      "note": "",
+      "options": [
+        {
+          "text": "directement sur un serveur critique avec des droits administrateur",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Rarement : il entre en général avec des droits limités."
+        },
+        {
+          "text": "via un poste utilisateur avec un accès non privilégié",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cas typique cité par le cours."
+        },
+        {
+          "text": "via le poste d'un sous-traitant",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Autre point d'entrée cité par le cours."
+        },
+        {
+          "text": "uniquement via le serveur DNS de la DMZ",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "« Uniquement » est faux."
+        },
+        {
+          "text": "uniquement en mode TARDIS",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Inventé."
+        }
+      ]
+    },
+    {
+      "id": "q006",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Après avoir pris pied sur un poste avec des droits limités, l'attaquant peut :",
+      "note": "",
+      "options": [
+        {
+          "text": "gagner des droits locaux en exploitant les données collectées (fichiers, mails, partages)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "1re suite possible : élévation de privilèges locale."
+        },
+        {
+          "text": "gagner des droits locaux grâce à des failles exploitables localement",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Toujours la 1re suite possible."
+        },
+        {
+          "text": "se déplacer sur d'autres postes ou serveurs du réseau",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "2e suite possible : le mouvement latéral."
+        },
+        {
+          "text": "obligatoirement attaquer depuis l'extérieur à nouveau",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Au contraire, il réutilise sa position à l'intérieur."
+        },
+        {
+          "text": "demander un bail DHCP pour obtenir les droits administrateur",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "DHCP donne une adresse IP, pas des droits."
+        }
+      ]
+    },
+    {
+      "id": "q007",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Dans l'ordre, les phases d'une attaque APT sont :",
+      "note": "Retiens : les phases d'une APT sont explicitement au programme.",
+      "options": [
+        {
+          "text": "exfiltration, reconnaissance, attaque initiale, mouvements latéraux",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Mauvais ordre."
+        },
+        {
+          "text": "reconnaissance, attaque initiale, élévation de privilèges et mouvements latéraux, exfiltration",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est l'ordre du cours."
+        },
+        {
+          "text": "attaque initiale, reconnaissance, exfiltration, mouvements latéraux",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Mauvais ordre."
+        },
+        {
+          "text": "une APT se déroule en une seule phase de quelques minutes",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Une APT se joue sur un temps moyen ou long (souvent des mois, voire des années)."
+        },
+        {
+          "text": "APT signifie Advanced Persistent Threat",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Bon sigle."
+        },
+        {
+          "text": "APT signifie Automatic Packet Transfer",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Inventé."
+        }
+      ]
+    },
+    {
+      "id": "q008",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Lors de la phase de reconnaissance d'une APT, l'attaquant :",
+      "note": "",
+      "options": [
+        {
+          "text": "détermine ses cibles dans le réseau",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours : détermination des cibles (réseau, personnes)."
+        },
+        {
+          "text": "détermine les personnes à cibler",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Utile pour l'attaque initiale (mail piégé, ingénierie sociale)."
+        },
+        {
+          "text": "exfiltre les données",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est la dernière phase."
+        },
+        {
+          "text": "élève ses privilèges sur le contrôleur de domaine",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Il n'est pas encore dans le SI."
+        }
+      ]
+    },
+    {
+      "id": "q009",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Les moyens utilisés pour le déplacement latéral peuvent être regroupés en :",
+      "note": "",
+      "options": [
+        {
+          "text": "détournement de fonctionnalités légitimes (ssh, rdp, smb…)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "1re famille du cours."
+        },
+        {
+          "text": "exploitation de vulnérabilités ou de défauts de configuration (mots de passe par défaut, clés ssh non protégées, partages en écriture…)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "2e famille."
+        },
+        {
+          "text": "ingénierie sociale",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "3e famille : se faire passer pour un utilisateur légitime."
+        },
+        {
+          "text": "fragmentation IP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Notion réseau sans rapport."
+        },
+        {
+          "text": "attribution d'adresses par DHCP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        },
+        {
+          "text": "ils sont répertoriés et catégorisés dans la matrice MITRE ATT&CK",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est la référence citée par le cours."
+        }
+      ]
+    },
+    {
+      "id": "q010",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Le principe du moindre privilège :",
+      "note": "",
+      "options": [
+        {
+          "text": "consiste à donner tous les droits aux administrateurs et aucun aux utilisateurs",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ce n'est pas la définition."
+        },
+        {
+          "text": "consiste à ne donner l'accès à une ressource qu'aux seules entités ayant un besoin légitime d'y accéder",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Définition du cours."
+        },
+        {
+          "text": "appliqué au réseau, conduit à le segmenter en zones",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Segmentation."
+        },
+        {
+          "text": "impose ensuite de filtrer les flux entre zones pour n'autoriser que les flux nécessaires",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Filtrage."
+        },
+        {
+          "text": "n'a rien à voir avec la sécurité",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est un principe majeur de la sécurité."
+        }
+      ]
+    },
+    {
+      "id": "q011",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "À propos de la segmentation réseau :",
+      "note": "",
+      "options": [
+        {
+          "text": "un réseau segmenté mais non filtré ne sert à rien",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Phrase du cours."
+        },
+        {
+          "text": "une fois le réseau segmenté, il n'est plus nécessaire de filtrer",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Contraire de la phrase du cours."
+        },
+        {
+          "text": "le pare-feu est un outil naturel pour filtrer les flux entre zones",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "le pare-feu filtre notamment selon les IP et les numéros de port source et destination",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        }
+      ]
+    },
+    {
+      "id": "q012",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Un reverse proxy :",
+      "note": "Retiens : proxy = flux sortants, reverse proxy = flux entrants.",
+      "options": [
+        {
+          "text": "permet à des clients externes d'accéder à un serveur WeB interne",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Définition."
+        },
+        {
+          "text": "peut protéger un OS un peu faible des accès directs",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "peut filtrer les requêtes pour pallier la faiblesse d'un logiciel serveur WeB",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "peut demander une authentification",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "sert à filtrer la navigation internet des employés",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ça, c'est le proxy."
+        },
+        {
+          "text": "est un proxy installé à l'envers dans la baie",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Blague."
+        }
+      ]
+    },
+    {
+      "id": "q013",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Les failles RCE :",
+      "note": "",
+      "options": [
+        {
+          "text": "signifient exécution de commandes à distance (Remote Code Execution)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours : « failles RCE (exécution de commandes à distance) »."
+        },
+        {
+          "text": "sont à corriger en priorité",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "1re des 3 protections : appliquer les correctifs, prioritairement les failles RCE."
+        },
+        {
+          "text": "permettent à un attaquant de faire exécuter du code sur une autre machine",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "D'où leur rôle dans le mouvement latéral."
+        },
+        {
+          "text": "ne peuvent être exploitées que si l'attaquant est devant la machine",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "« À distance » : c'est justement l'inverse."
+        },
+        {
+          "text": "sont un type de pare-feu",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        }
+      ]
+    },
+    {
+      "id": "q014",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "La matrice MITRE ATT&CK :",
+      "note": "",
+      "options": [
+        {
+          "text": "liste et catégorise les techniques d'attaque utilisées par les attaquants",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "contient notamment une catégorie consacrée aux déplacements latéraux",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le cours renvoie à la tactique « Lateral Movement »."
+        },
+        {
+          "text": "est un antivirus",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est une base de connaissances."
+        },
+        {
+          "text": "est un protocole de chiffrement",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        },
+        {
+          "text": "est une méthode d'adressage IPv6",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        }
+      ]
+    },
+    {
+      "id": "q015",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Placer les serveurs accessibles depuis internet dans une DMZ :",
+      "note": "",
+      "options": [
+        {
+          "text": "rend plus difficile le rebond vers le réseau interne si l'un d'eux est compromis",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est le but de la DMZ."
+        },
+        {
+          "text": "supprime toutes les vulnérabilités de ces serveurs",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "La DMZ limite les conséquences, elle ne corrige pas les failles."
+        },
+        {
+          "text": "les rend inaccessibles depuis internet",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ils restent accessibles : c'est leur rôle."
+        },
+        {
+          "text": "n'a d'intérêt que si les flux entre la DMZ et le réseau interne sont filtrés",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Segmenter sans filtrer ne sert à rien."
+        },
+        {
+          "text": "revient à mettre tous les postes de travail dans la même zone que les serveurs web",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est l'inverse : on sépare."
+        }
+      ]
+    },
+    {
+      "id": "q016",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Pare-feu et proxy :",
+      "note": "",
+      "options": [
+        {
+          "text": "le pare-feu filtre notamment selon les IP et les numéros de port source et destination",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "le proxy travaille au niveau application",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Il comprend le contenu (pages, requêtes)."
+        },
+        {
+          "text": "le proxy peut journaliser les requêtes et authentifier les utilisateurs",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Avantages cités par le cours."
+        },
+        {
+          "text": "le pare-feu et le proxy sont la même chose",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Deux outils différents, complémentaires."
+        },
+        {
+          "text": "un proxy sert à attribuer les adresses IP des postes",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ça, c'est DHCP."
+        }
+      ]
+    },
+    {
+      "id": "q017",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "Le détournement de fonctionnalités légitimes pour se déplacer latéralement :",
+      "note": "",
+      "options": [
+        {
+          "text": "consiste par exemple à utiliser ssh, rdp ou smb",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Outils de gestion à distance cités par le cours."
+        },
+        {
+          "text": "est difficile à repérer, car ce sont les outils normaux des administrateurs",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le trafic ressemble à de l'administration ordinaire."
+        },
+        {
+          "text": "nécessite forcément une faille logicielle",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est la 2e famille ; ici on utilise des fonctions normales."
+        },
+        {
+          "text": "est une forme d'ingénierie sociale",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est une famille distincte."
+        }
+      ]
+    },
+    {
+      "id": "q018",
+      "chapter": "04",
+      "source": "Cours segmentation",
+      "is_annale": false,
+      "stem": "La segmentation des droits :",
+      "note": "",
+      "options": [
+        {
+          "text": "fait partie des 3 actions les plus efficaces contre le déplacement latéral",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Avec les correctifs et la segmentation réseau."
+        },
+        {
+          "text": "applique le principe du moindre privilège aux comptes",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Un compte compromis ne donne accès qu'à ce dont il avait besoin."
+        },
+        {
+          "text": "est illustrée dans le cours par le modèle d'architecture N-tier de Microsoft",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "consiste à donner les droits administrateur à tous pour simplifier",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est l'inverse."
+        }
+      ]
+    },
+    {
+      "id": "q019",
+      "chapter": "05",
+      "source": "Annale",
+      "is_annale": true,
+      "stem": "Avec DHCP, peut-on faire en sorte qu'une machine, par ex. un serveur, récupère tout le temps la même adresse IP ? :",
+      "note": "<b>À retenir :</b> Réservation DHCP = MAC → IP fixe, configurée sur le serveur.",
+      "options": [
+        {
+          "text": "oui mais seulement en mode Manny (le mode Sid est incompatible)",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Mode inventé (personnages de L'Âge de glace)."
+        },
+        {
+          "text": "oui",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est une <b>réservation</b> DHCP (ou bail statique)."
+        },
+        {
+          "text": "oui mais seulement si l'adresse n'a pas déjà été affectée",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "La réservation est configurée sur le serveur à l'avance : l'adresse est retirée du pool dynamique, cette condition n'a pas lieu d'être."
+        },
+        {
+          "text": "seulement si c'est une adresse APIPA ou IP4ALL",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "APIPA (169.254.x.x) est justement l'adresse qu'une machine se donne quand <i>aucun</i> serveur DHCP ne répond. IP4ALL est inventé."
+        },
+        {
+          "text": "la machine est reconnue grace à son adresse MAC",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "En IPv4, le serveur associe une adresse MAC à une IP. (En DHCPv6, on utilise le DUID.)"
+        },
+        {
+          "text": "l'adresse lui est réservée donc aucune autre machine ne peut l'avoir",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le serveur ne la distribuera à personne d'autre."
+        },
+        {
+          "text": "non",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est possible, voir b."
+        },
+        {
+          "text": "oui mais cela impose la mise en place d'un agent relais DHCP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Un relais sert à faire passer le DHCP entre sous-réseaux séparés par un routeur, rien à voir avec la réservation."
+        },
+        {
+          "text": "oui mais seulement en mode TARDIS",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Mode inventé (Doctor Who)."
+        }
+      ]
+    },
+    {
+      "id": "q020",
+      "chapter": "05",
+      "source": "Annale",
+      "is_annale": true,
+      "stem": "DHCP",
+      "note": "",
+      "options": [
+        {
+          "text": "permet de fournir des addresses ip dynamique aux hôtes d'un réseau",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est son rôle principal (avec masque, passerelle, DNS…)."
+        },
+        {
+          "text": "est le protocole de communication entre les noeuds d'un CDN",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        },
+        {
+          "text": "signifie Data Host Config Protocol",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Mauvais développement du sigle."
+        },
+        {
+          "text": "n'existe pas",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Il existe."
+        },
+        {
+          "text": "est la base mondiale qui répertorie les adresses MAC des cartes réseau du monde entier",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Une telle base n'existe pas."
+        },
+        {
+          "text": "désigne la durée de vie d'une donnée dans le cache dynamique du DNS",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ça, c'est le TTL."
+        },
+        {
+          "text": "signifie Dynamic Host Cache Protocol",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Mauvais développement du sigle."
+        },
+        {
+          "text": "signifie Dynamic Host Configuration Protocol",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le bon sigle."
+        }
+      ]
+    },
+    {
+      "id": "q021",
+      "chapter": "05",
+      "source": "Annale",
+      "is_annale": true,
+      "stem": "Lors du processus initial en 4 étapes de récupération d'un bail DHCP par une station n'aynat pas d'IP, à qui s'adresse le paquet DHCP REQUEST ?",
+      "note": "<b>Méthode.</b> Le processus <b>DORA</b> : (1) <b>D</b>iscover, le client cherche un serveur, en broadcast ; (2) <b>O</b>ffer, chaque serveur propose une adresse ; (3) <b>R</b>equest, le client choisit une offre et l'annonce en broadcast ; (4) <b>A</b>ck, le serveur choisi confirme le bail.",
+      "options": [
+        {
+          "text": "ce paquet est envoyé par un serveur",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le REQUEST vient du client."
+        },
+        {
+          "text": "uniquement au serveur qu'il a choisi",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "« Uniquement » est faux : il est diffusé, tous les serveurs le reçoivent."
+        },
+        {
+          "text": "ce paquet est diffusé (broadcast)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le client n'a pas encore d'IP confirmée, il envoie vers 255.255.255.255."
+        },
+        {
+          "text": "ce paquet est destiné au poste client DHCP que le serveur a choisi",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Inversion des rôles : c'est le client qui choisit le serveur."
+        },
+        {
+          "text": "au serveur que la poste client a choisi",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Il contient l'identifiant du serveur retenu : c'est l'acceptation de son offre."
+        },
+        {
+          "text": "ce paquet est envoyé à l'adresse IP du client, il n'est pas diffusé",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Il est diffusé."
+        },
+        {
+          "text": "ce paquet est envoyé par le poste client DHCP",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Confirmé par le corrigé : c'est bien le client qui envoie le REQUEST."
+        },
+        {
+          "text": "au serveurs que le poste client n'a pas choisi",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "En le recevant, les autres serveurs comprennent que leur offre est refusée et la libèrent."
+        },
+        {
+          "text": "ce paquet est envoyé par le serveur aux autres serveurs du réseau pour leur indiquer qu'ils n'ont pas été choisie",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ce n'est pas le serveur qui l'envoie."
+        },
+        {
+          "text": "ce paquet est envoyé à l'adresse IP d'une serveur, il n'est pas diffusé",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Il est diffusé."
+        },
+        {
+          "text": "ce paquet fait partie du processus APIPA ou IP4ALL",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Il fait partie du processus DHCP (DORA)."
+        }
+      ]
+    },
+    {
+      "id": "q022",
+      "chapter": "05",
+      "source": "Annale",
+      "is_annale": true,
+      "stem": "Les paquets DHCP ont un champ nommé identifiant de transaction (Transaction Id). Son rôle est :",
+      "note": "",
+      "options": [
+        {
+          "text": "permet au serveur d'identifier le contrat (transaction) proposé au client",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Il n'identifie pas un contrat : il relie une requête et sa réponse."
+        },
+        {
+          "text": "contient l'adresse du réseau et son masque",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le masque est transmis dans une option DHCP séparée."
+        },
+        {
+          "text": "n'est positionné que par le serveur, pas par le client",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est le client qui le tire au hasard ; le serveur le recopie."
+        },
+        {
+          "text": "permettre à un client qui a envoyé une requête DHCP d'identifier la réponse correspondante",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Les réponses circulent en broadcast : grâce à ce numéro, le client reconnaît celles qui lui sont destinées."
+        },
+        {
+          "text": "identifie la carte réseau du poste client",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est le rôle de l'adresse MAC (champ chaddr)."
+        },
+        {
+          "text": "sert dans le cadre du protocole TARDIS",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Inventé."
+        },
+        {
+          "text": "identifie la carte réseau du serveur",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        }
+      ]
+    },
+    {
+      "id": "q023",
+      "chapter": "05",
+      "source": "Cours DHCP",
+      "is_annale": false,
+      "stem": "Le processus initial d'obtention d'un bail DHCP :",
+      "note": "",
+      "options": [
+        {
+          "text": "se déroule en 4 étapes : DISCOVER, OFFER, REQUEST, ACK",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Dans cet ordre."
+        },
+        {
+          "text": "DISCOVER est la demande de bail du client",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Paquet diffusé."
+        },
+        {
+          "text": "chaque serveur DHCP qui reçoit le DISCOVER peut envoyer un OFFER",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le protocole prévoit plusieurs serveurs (tolérance de panne)."
+        },
+        {
+          "text": "ACK est l'accusé de réception du serveur, qui peut fournir des paramètres supplémentaires",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "l'ordre est OFFER, DISCOVER, ACK, REQUEST",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Mauvais ordre."
+        },
+        {
+          "text": "le REQUEST est envoyé par le serveur",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Il est envoyé par le client."
+        }
+      ]
+    },
+    {
+      "id": "q024",
+      "chapter": "05",
+      "source": "Cours DHCP",
+      "is_annale": false,
+      "stem": "Pourquoi le processus DHCP initial comporte-t-il 4 étapes et pas 3 ?",
+      "note": "",
+      "options": [
+        {
+          "text": "l'ACK protège contre la perte du paquet REQUEST",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "le client n'a le droit d'utiliser l'IP qu'après avoir reçu l'ACK",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cela garantit que le serveur a bien réservé l'adresse pour lui."
+        },
+        {
+          "text": "sans ACK, si le REQUEST était perdu, le client utiliserait une adresse que le serveur croit libre",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Situation « catastrophique » décrite dans le cours."
+        },
+        {
+          "text": "3 étapes suffiraient, l'ACK est facultatif",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le client doit attendre l'ACK."
+        },
+        {
+          "text": "l'ACK sert à libérer l'adresse",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Il confirme le bail."
+        }
+      ]
+    },
+    {
+      "id": "q025",
+      "chapter": "05",
+      "source": "Cours DHCP",
+      "is_annale": false,
+      "stem": "Le renouvellement d'un bail DHCP :",
+      "note": "",
+      "options": [
+        {
+          "text": "a lieu en général à la moitié de la durée du bail (renewal time)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Ex. : bail de 1800 s, renouvellement à 900 s."
+        },
+        {
+          "text": "se fait avec un REQUEST suivi d'un ACK",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Mêmes noms que les étapes 3 et 4."
+        },
+        {
+          "text": "se fait entre l'IP du client et l'IP du serveur qui a donné le bail",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le poste a une IP et connaît son serveur : pas besoin de diffusion."
+        },
+        {
+          "text": "se distingue du REQUEST initial par la présence d'une IP source",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Au processus initial, l'IP source est 0.0.0.0."
+        },
+        {
+          "text": "se fait en broadcast avec l'IP source 0.0.0.0",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ça, c'est le processus initial."
+        },
+        {
+          "text": "recommence obligatoirement par un DISCOVER",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le client s'adresse directement à son serveur."
+        }
+      ]
+    },
+    {
+      "id": "q026",
+      "chapter": "05",
+      "source": "Cours DHCP",
+      "is_annale": false,
+      "stem": "Un serveur DHCP fournit en général au poste :",
+      "note": "",
+      "options": [
+        {
+          "text": "l'adresse IP proposée",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Champ « your client IP address »."
+        },
+        {
+          "text": "le masque du réseau",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Pour calculer l'adresse de réseau."
+        },
+        {
+          "text": "le routeur par défaut",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Option router."
+        },
+        {
+          "text": "les DNS récursifs à utiliser",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Option DNS."
+        },
+        {
+          "text": "le domaine DNS local",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Option domain name."
+        },
+        {
+          "text": "l'adresse MAC du poste",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le poste la connaît déjà : c'est sa carte réseau."
+        },
+        {
+          "text": "une clé privée pour chiffrer les échanges",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        }
+      ]
+    },
+    {
+      "id": "q027",
+      "chapter": "05",
+      "source": "Cours DHCP",
+      "is_annale": false,
+      "stem": "Dans une proposition de bail (DHCP OFFER), on trouve notamment :",
+      "note": "",
+      "options": [
+        {
+          "text": "lease time indique la durée du bail",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "dhcp server identifier indique l'IP du serveur DHCP",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "your client IP address indique l'adresse IP proposée",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "your client IP address indique l'IP du serveur",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est l'IP proposée au client."
+        },
+        {
+          "text": "le bail est accordé pour une durée illimitée",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Un bail est toujours limité dans le temps."
+        }
+      ]
+    },
+    {
+      "id": "q028",
+      "chapter": "05",
+      "source": "Cours DHCP",
+      "is_annale": false,
+      "stem": "Le paquet DHCP DISCOVER envoyé par un poste qui n'a pas encore d'IP :",
+      "note": "",
+      "options": [
+        {
+          "text": "a pour IP source 0.0.0.0",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le poste n'a pas d'adresse."
+        },
+        {
+          "text": "a pour IP destination 255.255.255.255",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Diffusion."
+        },
+        {
+          "text": "a pour MAC destination ff:ff:ff:ff:ff:ff",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Diffusion : le poste ne connaît pas les serveurs."
+        },
+        {
+          "text": "s'adresse à tous les serveurs DHCP du réseau",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Tous les serveurs la reçoivent et peuvent répondre."
+        },
+        {
+          "text": "a pour MAC destination celle du serveur DHCP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le client ne la connaît pas encore."
+        }
+      ]
+    },
+    {
+      "id": "q029",
+      "chapter": "05",
+      "source": "Cours DHCP",
+      "is_annale": false,
+      "stem": "L'agent relais DHCP :",
+      "note": "",
+      "options": [
+        {
+          "text": "est nécessaire car les requêtes diffusées ne passent pas les routeurs",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Un serveur sur R1 ne voit pas les requêtes des clients de R2."
+        },
+        {
+          "text": "transmet les requêtes des clients aux serveurs en indiquant son IP dans le champ Relay agent IP address",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "permet au serveur de savoir sur quel réseau attribuer l'adresse, grâce à l'IP du relais",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "L'IP du relais indique le réseau du client."
+        },
+        {
+          "text": "retransmet au client la réponse du serveur",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "est obligatoire quand le client et le serveur sont sur le même réseau",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Il ne sert que s'il y a un routeur entre eux."
+        },
+        {
+          "text": "fait de la traduction d'adresses (NAT)",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        }
+      ]
+    },
+    {
+      "id": "q030",
+      "chapter": "05",
+      "source": "Cours DHCP",
+      "is_annale": false,
+      "stem": "Par rapport à une configuration IP manuelle, DHCP :",
+      "note": "",
+      "options": [
+        {
+          "text": "centralise la configuration réseau des postes",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "réduit les erreurs de configuration et les conflits d'IP",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours : 1 machine = 1 adresse."
+        },
+        {
+          "text": "facilite la modification du plan d'adressage",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "allège le travail d'administration",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Évite la surcharge de l'administration système."
+        },
+        {
+          "text": "chiffre les communications du poste",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        },
+        {
+          "text": "rend le réseau plus rapide",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        }
+      ]
+    },
+    {
+      "id": "q031",
+      "chapter": "05",
+      "source": "Cours DHCP",
+      "is_annale": false,
+      "stem": "Agent relais DHCP : client sur le réseau R2, serveur sur le réseau R1.",
+      "note": "",
+      "options": [
+        {
+          "text": "l'IP que le relais met dans « Relay agent IP address » est son IP sur le réseau du client",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est ce qui indique au serveur le réseau du client."
+        },
+        {
+          "text": "entre le relais et le serveur, les paquets sont envoyés en unicast",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le relais connaît l'IP du serveur ; le serveur répond à l'IP du relais."
+        },
+        {
+          "text": "le serveur répond à l'IP du relais, qui transmet la réponse au client",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "le serveur voit l'IP du client comme IP source de la requête",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le client n'a pas encore d'IP : le serveur voit l'IP du relais."
+        },
+        {
+          "text": "le serveur peut quand même reconnaître le client par son adresse MAC, présente dans le contenu du paquet DHCP",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Ce qui permet une réservation même à travers un relais."
+        },
+        {
+          "text": "les diffusions du client traversent le routeur sans relais",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Une diffusion ne passe pas les routeurs : c'est la raison d'être du relais."
+        }
+      ]
+    },
+    {
+      "id": "q032",
+      "chapter": "05",
+      "source": "Cours DHCP",
+      "is_annale": false,
+      "stem": "Le bail DHCP :",
+      "note": "",
+      "options": [
+        {
+          "text": "est accordé pour une durée limitée",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Indiquée par « lease time »."
+        },
+        {
+          "text": "le pluriel de bail est baux",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "son renouvellement est demandé en général à la moitié de sa durée",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Renewal time. Dans le TD : bail de 1800 s, renouvellement à 900 s."
+        },
+        {
+          "text": "est accordé à vie à la première connexion",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Toujours limité dans le temps."
+        },
+        {
+          "text": "ne contient que l'adresse IP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Aussi masque, routeur, DNS, domaine…"
+        }
+      ]
+    },
+    {
+      "id": "q033",
+      "chapter": "05",
+      "source": "Cours DHCP",
+      "is_annale": false,
+      "stem": "Quand plusieurs serveurs DHCP sont présents sur le réseau :",
+      "note": "",
+      "options": [
+        {
+          "text": "c'est prévu par le protocole, pour la tolérance de panne",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "le client peut recevoir plusieurs OFFER",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Chaque serveur fait sa proposition."
+        },
+        {
+          "text": "le client choisit une seule offre",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Il l'indique dans le REQUEST."
+        },
+        {
+          "text": "le REQUEST diffusé indique aux autres serveurs que leur offre n'a pas été retenue",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "L'IP du serveur choisi est dans le REQUEST."
+        },
+        {
+          "text": "le client accepte toutes les offres et garde plusieurs IP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Une seule offre est retenue."
+        },
+        {
+          "text": "c'est interdit, il ne peut y avoir qu'un serveur DHCP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le protocole est conçu pour en avoir plusieurs."
+        }
+      ]
+    },
+    {
+      "id": "q034",
+      "chapter": "05",
+      "source": "Annale (corrigée)",
+      "is_annale": true,
+      "stem": "Quand un client DHCP réalise le processus initial en 4 étapes pour récupérer une adresse IP, quelles sont les phases dont les paquets sont FORCÉMENT diffusés :",
+      "note": "",
+      "options": [
+        {
+          "text": "la diffusion n'a lieu que dans le protocole est en mode MULTI NETWORKS ou en mode MULTI HOSTS",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Modes inventés."
+        },
+        {
+          "text": "DHCP REQUEST",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Il informe le serveur choisi et les serveurs refusés."
+        },
+        {
+          "text": "DHCP ACK",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Pas forcément diffusé."
+        },
+        {
+          "text": "Aucune. Les paquets sont envoyés directement à l'adresse MAC du destinataire.",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le client ne connaît pas encore les serveurs."
+        },
+        {
+          "text": "DHCP OFFER",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Pas forcément diffusé."
+        },
+        {
+          "text": "DHCP MANY",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "N'existe pas."
+        },
+        {
+          "text": "DHCP AFFECT",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "N'existe pas."
+        },
+        {
+          "text": "DHCP DISCOVER",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le client ne sait ni sur quel réseau il est, ni qui sont les serveurs."
+        }
+      ]
+    },
+    {
+      "id": "q035",
+      "chapter": "05",
+      "source": "Annale (corrigée)",
+      "is_annale": true,
+      "stem": "Peut-on faire en sorte qu'un client DHCP récupère tout le temps la même adresse IP :",
+      "note": "",
+      "options": [
+        {
+          "text": "C'est possible mais uniquement en mode MANY",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Mode inventé."
+        },
+        {
+          "text": "Non. DHCP sert à attribuer des adresses prises au hasard dans le pool d'adresses libres. On ne peut pas choisir",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "On peut réserver une adresse."
+        },
+        {
+          "text": "Non, car le DHCP attribue l'adresse IP mais aussi l'adresse MAC",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "DHCP n'attribue jamais l'adresse MAC : c'est celle de la carte réseau."
+        },
+        {
+          "text": "Oui. via une requête DHCP REALLOCATE qui se passe après le processus en 4 étapes",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ce paquet n'existe pas."
+        },
+        {
+          "text": "oui, en l'indiquant dans la configuration du serveur : le client sera identifié par son adresse MAC",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Réservation côté serveur."
+        },
+        {
+          "text": "DHCP OFFER",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ce n'est pas une réponse à la question."
+        },
+        {
+          "text": "Oui car le client transmet l'adresse IP qu'il souhaite dans l'option « Requested IP Address »",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le client peut demander une adresse, mais c'est le serveur qui décide : ça ne garantit rien. La bonne réponse est la réservation côté serveur."
+        }
+      ]
+    },
+    {
+      "id": "q036",
+      "chapter": "06",
+      "source": "Annale",
+      "is_annale": true,
+      "stem": "Alice explique à Bob que son poste a ::1 comme IP. Indiquez lesquelles des affirmations suivantes sont correctes :",
+      "note": "<b>À retenir :</b> <code>::1</code> = bouclage = 127.0.0.1 en IPv4. Présente sur toute machine, elle ne sort jamais de la machine.",
+      "options": [
+        {
+          "text": "c'est une adresse de réseau (un préfixe), pas une adresse de machine",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "<code>::1</code> désigne une seule interface, la boucle locale (un /128). Ce n'est pas un préfixe."
+        },
+        {
+          "text": "C'est l'équivalent d'une adresse IPv4 privée comme 192.168.10.12",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Son équivalent IPv4 est <code>127.0.0.1</code>, pas une adresse privée."
+        },
+        {
+          "text": "toute machine supportant IPv6 a cette IPv6 comme IP",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Toute pile IPv6 configure <code>::1</code> sur l'interface de bouclage (<code>lo</code>). On la voit dans le TD : <code>::1/128 Scope:Hôte</code>."
+        },
+        {
+          "text": "cette IP ne permet pas de joindre les autres machines du réseau",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Un paquet envoyé à ::1 ne quitte jamais la machine : il revient vers elle-même."
+        },
+        {
+          "text": "C'est une IPv6 lien local",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Les adresses lien local commencent par <code>fe80</code> (<code>fe80::/10</code>). ::1 a une portée « hôte », encore plus restreinte."
+        },
+        {
+          "text": "c'est une IP associée à l'interface de bouclage",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est sa définition : ::1 = <code>0:0:0:0:0:0:0:1</code> = loopback."
+        },
+        {
+          "text": "Une telle adresse n'existe pas. Les IPv6 ont 128 chiffres en base 2",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Elle existe : c'est <code>0:0:0:0:0:0:0:1</code> abrégée avec <code>::</code>. Une IPv6 fait bien 128 bits, mais s'écrit en hexadécimal."
+        },
+        {
+          "text": "Elle n'est pas routable sur internet mais on peut la router sur les réseaux internes de l'entreprise",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "::1 ne sort même pas de la machine."
+        },
+        {
+          "text": "c'est une adresse IPv6 publique car elle finit par 1",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Une adresse publique (unicast globale) se reconnaît à son début (2 ou 3), jamais à sa fin."
+        }
+      ]
+    },
+    {
+      "id": "q037",
+      "chapter": "06",
+      "source": "Annale",
+      "is_annale": true,
+      "stem": "Alice explique à Bob que l'IP de son poste est fe80::9856:a5df:1a53:b633/64. Indiquez lesquelles des affirmations suivantes sont correctes :",
+      "note": "<b>À retenir :</b> <code>fe80::…</code> = lien local : créée automatiquement, jamais routée, durée de vie illimitée.",
+      "options": [
+        {
+          "text": "Une telle adresse n'existe pas. Les IPv6 commencent par 2 ou 3",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Seules les unicast <i>globales</i> commencent par 2 ou 3. Il existe d'autres types : <code>fe80</code> (lien local), <code>ff</code> (multicast), <code>::1</code>…"
+        },
+        {
+          "text": "Il y a masque, c'est une adresse de réseau (un préfixe), pas une adresse de machine",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le <code>/64</code> indique seulement la longueur du préfixe. La partie machine (<code>9856:a5df:1a53:b633</code>) n'est pas nulle : c'est l'adresse d'une machine."
+        },
+        {
+          "text": "C'est l'équivalent d'une adresse IPv4 privée comme 192.168.10.12",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "D'après ton cours, l'équivalent des adresses privées était l'adresse « localement restreinte » fec0::/10, aujourd'hui obsolète."
+        },
+        {
+          "text": "C'est une adresse IPv6 unicast globale et routable sur internet",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Une unicast globale est dans <code>2000::/3</code>. Celle-ci est dans <code>fe80::/10</code>."
+        },
+        {
+          "text": "Elle est routable sur internet",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Une adresse lien local n'est jamais routée."
+        },
+        {
+          "text": "Elle est choisie automatiquement par le poste d'Alice",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Première étape de l'autoconfiguration : la machine se crée elle-même son adresse lien local, puis vérifie son unicité (DAD)."
+        },
+        {
+          "text": "Elle n'est pas routable sur internet mais on peut la router sur les réseaux internes de l'entreprise",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Une lien local ne traverse aucun routeur, même interne."
+        },
+        {
+          "text": "Elle n'est pas routable sur internet ou sur nos réseaux internes",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Une adresse lien local est restreinte au lien (ou au VLAN) : elle n'est routée nulle part."
+        },
+        {
+          "text": "C'est une IPv6 lien local",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Elle commence par <code>fe80</code>."
+        }
+      ]
+    },
+    {
+      "id": "q038",
+      "chapter": "06",
+      "source": "Annale",
+      "is_annale": true,
+      "stem": "Bob explique à Alice que son poste est en pleine phase DAD. Alice se moque de lui en lui disant qu'il a trop regardé la guerre des étoiles. Indiquez lesquelles des affirmations suivantes sont correctes :",
+      "note": "<b>À retenir :</b> DAD = Duplicate Address Detection, réalisé avec NDP (messages ICMPv6).",
+      "options": [
+        {
+          "text": "DAD signifie Detect And Distribute: c'est l'équivalent de DHCP en IPv6",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Nom inventé. L'équivalent de DHCP, c'est DHCPv6 (ou l'autoconfiguration SLAAC)."
+        },
+        {
+          "text": "DAD utilise le protocole de découverte de voisins aussi appelé Neighbor Discovery Protocol ou NDP",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Pour tester son adresse, la machine envoie un message ICMPv6 Neighbor Solicitation (NS), qui fait partie de NDP."
+        },
+        {
+          "text": "Il n'existe pas de protocole de découverte de voisins (et pourquoi pas une fête des voisins annuelle !)",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "NDP existe : il remplace ARP en IPv6."
+        },
+        {
+          "text": "DAD signifie Detect And Distribute: cela permet d'affecter automatiquement une adresse à une machine sans DHCPv6",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Nom inventé. Le DAD n'attribue aucune adresse : il vérifie qu'une adresse n'est pas déjà prise."
+        },
+        {
+          "text": "DAD signifie Duplicate Address Detection",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Détection d'adresse dupliquée : c'est l'état « test » d'une adresse avant qu'elle ne devienne « préférée »."
+        },
+        {
+          "text": "DAD n'a rien à voir avec IPv6",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le DAD est un mécanisme d'IPv6 (vu dans le cours, « Vie d'une adresse IPv6 »)."
+        },
+        {
+          "text": "Cela remplace les paquets ARP Gratuits d'IPv4",
+          "correct": false,
+          "doubtful": true,
+          "explanation": "Techniquement vrai : en IPv4, l'ARP gratuit servait notamment à détecter une adresse en double. Mais la copie 2021 ne coche pas cette affirmation dans la même question (voir encadré B3)."
+        }
+      ]
+    },
+    {
+      "id": "q039",
+      "chapter": "06",
+      "source": "Annale",
+      "is_annale": true,
+      "stem": "Quelles sont les IPv6 valides dans la liste suivante ?",
+      "note": "<b>Méthode.</b> Pour chaque adresse : (1) chaque groupe a au plus 4 chiffres ; (2) seulement 0-9 et a-f ; (3) exactement 8 groupes, ou moins de 8 avec un seul <code>::</code>.",
+      "options": [
+        {
+          "text": "fe80:4ce3:6789:9856:a5df:1a53:b633",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Seulement 7 groupes et pas de <code>::</code> : il en faut 8."
+        },
+        {
+          "text": "ff00::f",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "<code>::</code> remplace 6 groupes nuls. C'est une adresse multicast (elle commence par ff)."
+        },
+        {
+          "text": "2001:db8:0:85a3::beef:8001",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "6 groupes écrits, <code>::</code> remplace les 2 manquants."
+        },
+        {
+          "text": "fe80::9856:a5df:1a53e:b633",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le groupe <code>1a53e</code> a 5 chiffres : 4 au maximum."
+        },
+        {
+          "text": "2001:dB8:0:85a3:0:0:cafe:8001",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "8 groupes. Mélanger majuscules et minuscules est autorisé."
+        },
+        {
+          "text": "2001:db8::85a3::ac1f:8001",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "<code>::</code> apparaît deux fois : une seule fois maximum (sinon on ne sait pas combien de zéros chacun remplace)."
+        },
+        {
+          "text": "2001:dB8:0:85a3:0:good:cafe:8001",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "<code>good</code> contient un « o » : seuls 0-9 et a-f sont permis."
+        }
+      ]
+    },
+    {
+      "id": "q040",
+      "chapter": "06",
+      "source": "Annale",
+      "is_annale": true,
+      "stem": "L'administrateur d'un réseau s'est vu attribué le préfixe 2001:db8:1:a000::/56 pour adresser les machines de son réseau",
+      "note": "<b>Méthode.</b> Un chiffre hexadécimal = 4 bits. /56 fixe 56 / 4 = <b>14 chiffres</b> : <code>2001:0db8:0001:a0</code>. Il reste 2 chiffres libres dans le 4e groupe, donc ce groupe va de <b><code>a000</code> à <code>a0ff</code></b>. Attention à réécrire les groupes abrégés avec leurs zéros de tête (<code>a08</code> = <code>0a08</code>). <b>À retenir :</b> Réseau = tout à 0 après le préfixe ; première machine = réseau + 1 ; dernière = tout à f ; nombre de /64 = 2<sup>(64 − n)</sup>.",
+      "options": [
+        {
+          "text": "La dernière adresse valide sur ce réseau est 2001:db8:1:a0ff::",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "<code>a0ff::</code> = <code>a0ff:0:0:0:0</code> : c'est le <i>début</i> du dernier /64, pas la fin du réseau."
+        },
+        {
+          "text": "La dernière adresse valide sur ce réseau est 2001:db8:1:a0ff:ffff:ffff:ffff:ffff",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Tout ce qui suit les 14 chiffres fixes est mis à f. Pas de broadcast en IPv6, donc elle est valide."
+        },
+        {
+          "text": "Le dernier préfixe de largeur 64 bits pouvant être défini à partir de ce préfixe est 2001:db8:1:a0ff:ffff:ffff:ffff:ffff",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est une adresse, pas un préfixe : un préfixe a sa partie machine à 0 et s'écrit avec /64."
+        },
+        {
+          "text": "Le dernier préfixe de largeur 64 bits pouvant être défini à partir de ce préfixe est 2001:db8:1:a00f::/64",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ce serait la réponse pour un /60. Avec un /56, le 4e groupe va jusqu'à a0ff."
+        },
+        {
+          "text": "La station d'IPv6 2001:db8:1:af54:12ad:5125:ffa3:45ff appartient à ce réseau",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le 4e groupe doit commencer par <code>a0</code>. <code>af54</code> est hors de la plage a000 à a0ff."
+        },
+        {
+          "text": "la première adresse attribuable à une machine du réseau est 2001:db8:1:a001::",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Cette adresse est bien dans le réseau, mais il y en a beaucoup avant (tout le sous-réseau <code>a000</code>)."
+        },
+        {
+          "text": "la première adresse attribuable à une machine du réseau est 2001:db8:1:a000::1",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Adresse de réseau (<code>a000::</code>) + 1."
+        },
+        {
+          "text": "La station d'IPv6 2001:db8:1:a054:12ad:5125:ffa3:45e3 appartient à ce réseau",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "<code>a054</code> est bien entre a000 et a0ff."
+        },
+        {
+          "text": "Le dernier préfixe de largeur 64 bits pouvant être défini à partir de ce préfixe est 2001:db8:1:a0ff::/64",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Les /64 vont de a000::/64 à a0ff::/64, soit 2<sup>8</sup> = 256 sous-réseaux."
+        },
+        {
+          "text": "La dernière adresse valide sur ce réseau est 2001:db8:1:a00f:ffff:ffff:ffff:ffff",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Réponse d'un /60 : piège classique."
+        },
+        {
+          "text": "la première adresse attribuable à une machine du réseau est 2001:db8:1:a010::",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Même raisonnement que f : elle est dans le réseau mais ce n'est pas la première."
+        }
+      ]
+    },
+    {
+      "id": "q041",
+      "chapter": "06",
+      "source": "Annale",
+      "is_annale": true,
+      "stem": "Alice explique à Bob que l'IP de son poste est fe80::9856:a5df:1a53:b633/64. Indiquez lesquelles des affirmations suivantes sont correctes :",
+      "note": "<b>À retenir :</b> Même question qu'en A2, avec en plus la durée de vie : lien local = illimitée.",
+      "options": [
+        {
+          "text": "C'est une IPv6 lien local",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Préfixe <code>fe80</code>."
+        },
+        {
+          "text": "Elle est choisie automatiquement par le poste d'Alice",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "La machine la génère seule au démarrage de l'interface."
+        },
+        {
+          "text": "C'est l'équivalent d'une adresse IPv4 privée comme 192.168.10.12",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "D'après ton cours, l'équivalent des adresses privées était l'adresse « localement restreinte » fec0::/10, aujourd'hui obsolète."
+        },
+        {
+          "text": "Elle n'est pas routable sur internet",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Elle n'est routée nulle part, donc pas sur internet non plus."
+        },
+        {
+          "text": "Il y a masque, c'est une adresse de réseau, pas une adresse de machine",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le /64 donne la longueur du préfixe ; la partie machine n'est pas nulle."
+        },
+        {
+          "text": "C'est une adresse IPv6 unicast et routable sur internet",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Unicast oui, mais pas routable : une seule partie fausse rend l'affirmation fausse."
+        },
+        {
+          "text": "Sa durée de vie est infinie",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours, « Durée de vie d'une adresse IPv6 » : une adresse lien local a une durée de vie illimitée (« valid_lft forever » dans le TD)."
+        },
+        {
+          "text": "Elle est routable sur internet",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Jamais routée."
+        },
+        {
+          "text": "sa durée de vie est finie et elle doit être renouvelée régulièrement",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est le cas des adresses globales (30 jours par défaut), pas des lien local."
+        }
+      ]
+    },
+    {
+      "id": "q042",
+      "chapter": "06",
+      "source": "Annale",
+      "is_annale": true,
+      "stem": "Bob explique à Alice que son poste est en pleine phase DAD. Alice se moque de lui en lui disant qu'il a trop regardé la guerre des étoiles. Indiquez lesquelles des affirmations suivantes sont correctes :",
+      "note": "",
+      "options": [
+        {
+          "text": "DAD utilise le protocole de découverte de voisins aussi appelé Neighbor Discovery Protocol ou NDP",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le test d'unicité passe par un Neighbor Solicitation ICMPv6."
+        },
+        {
+          "text": "une machine qui souhaite savoir si son IPv6 est utilisée par un autre poste utilise le protocole ARP (Address Resolution Protocol)",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "ARP n'existe pas en IPv6. On utilise NDP."
+        },
+        {
+          "text": "DAD n'a rien à voir avec IPv6",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Mécanisme propre à IPv6."
+        },
+        {
+          "text": "DAD signifie Detect And Distribute: c'est l'équivalent de DHCP en IPv6",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Nom inventé."
+        },
+        {
+          "text": "Le protocole de découverte de voisins aussi appelé Neighbor Discovery Protocol ou NDP joue le même rôle que celui joué par le protocole ARP en IPv4",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours : « Découverte de voisins : remplace ARP » (obtention de l'adresse MAC d'un voisin)."
+        },
+        {
+          "text": "DAD signifie Duplicate Address Detection",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Détection d'adresse dupliquée."
+        },
+        {
+          "text": "DAD signifie Detect And Distribute: cela permet d'affecter automatiquement une adresse à une machine sans DHCPv6",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Nom inventé."
+        },
+        {
+          "text": "Il n'existe pas de protocole de découverte de voisins (et pourquoi pas une fête des voisins annuelle !)",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "NDP existe."
+        },
+        {
+          "text": "Cela remplace les paquets ARP Gratuits d'IPv4",
+          "correct": false,
+          "doubtful": true,
+          "explanation": "Techniquement vrai, mais non coché sur la copie 2021 : voir l'encadré ci-dessous."
+        }
+      ]
+    },
+    {
+      "id": "q043",
+      "chapter": "06",
+      "source": "Cours IPv6",
+      "is_annale": false,
+      "stem": "À propos de l'écriture des adresses IPv6 :",
+      "note": "",
+      "options": [
+        {
+          "text": "une adresse IPv6 fait 128 bits",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "128 bits = 16 octets."
+        },
+        {
+          "text": "elle s'écrit en 8 groupes de 16 bits notés en hexadécimal",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "8 groupes de 4 chiffres hexa, séparés par « : »."
+        },
+        {
+          "text": "un chiffre hexadécimal représente 4 bits",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "16 valeurs (0 à f) = 2<sup>4</sup>."
+        },
+        {
+          "text": "on peut supprimer les zéros en tête d'un groupe",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "<code>0db8</code> s'écrit <code>db8</code>."
+        },
+        {
+          "text": "« :: » peut apparaître deux fois dans une adresse",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Une seule fois, sinon on ne sait pas combien de groupes chaque « :: » remplace."
+        },
+        {
+          "text": "une adresse IPv6 fait 64 bits",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "64 bits, c'est la partie réseau d'un /64 (ou la partie machine), pas l'adresse entière."
+        },
+        {
+          "text": "les lettres de a à z sont autorisées",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Seulement 0-9 et a-f (hexadécimal)."
+        }
+      ]
+    },
+    {
+      "id": "q044",
+      "chapter": "06",
+      "source": "Cours IPv6",
+      "is_annale": false,
+      "stem": "Parmi les apports d'IPv6 par rapport à IPv4 :",
+      "note": "",
+      "options": [
+        {
+          "text": "un espace d'adressage beaucoup plus grand (128 bits)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Réponse directe à l'épuisement d'IPv4 (IANA à sec le 3 février 2011)."
+        },
+        {
+          "text": "plus besoin de NAT",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Chaque machine peut avoir une adresse publique."
+        },
+        {
+          "text": "l'attribution automatique des adresses (autoconfiguration)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "La machine construit son adresse à partir du préfixe annoncé par le routeur."
+        },
+        {
+          "text": "une meilleure agrégation des routes",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Tables de routage plus petites grâce à l'attribution hiérarchique."
+        },
+        {
+          "text": "la sécurité intégrée (IPsec)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cité dans le cours."
+        },
+        {
+          "text": "un broadcast plus performant",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le broadcast n'existe plus en IPv6 : il est remplacé par le multicast."
+        },
+        {
+          "text": "une adresse plus courte à écrire que l'IPv4",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est l'inverse."
+        }
+      ]
+    },
+    {
+      "id": "q045",
+      "chapter": "06",
+      "source": "TD IPv6",
+      "is_annale": false,
+      "stem": "Une machine affiche les adresses suivantes sur son interface wlan0 (MAC 24:77:03:08:f5:28) : fe80::2677:3ff:fe08:f528/64 (scope lien), 2a01:e35:8b04:160:ad7c:e892:c7b6:2a57/64 (global temporary) et 2a01:e35:8b04:160:2677:3ff:fe08:f528/64 (global). Indiquez les affirmations correctes :",
+      "note": "",
+      "options": [
+        {
+          "text": "avoir plusieurs IPv6 sur une même interface est normal",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Une interface IPv6 a toujours une lien local, plus une ou plusieurs globales."
+        },
+        {
+          "text": "la fin 2677:3ff:fe08:f528 est construite à partir de l'adresse MAC",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "On insère <code>ff:fe</code> au milieu de la MAC et on inverse un bit du 1er octet (24 devient 26)."
+        },
+        {
+          "text": "l'adresse « temporary » a une fin aléatoire pour protéger la vie privée",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Extensions de confidentialité : elle sert aux connexions sortantes et change régulièrement."
+        },
+        {
+          "text": "les deux adresses globales ont le même préfixe réseau",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "<code>2a01:e35:8b04:160::/64</code>, annoncé par le routeur."
+        },
+        {
+          "text": "l'adresse fe80:: permet de joindre des sites sur internet",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Une adresse lien local n'est jamais routée."
+        },
+        {
+          "text": "avoir plusieurs IPv6 est une erreur de configuration",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est le fonctionnement normal d'IPv6."
+        },
+        {
+          "text": "l'adresse temporary est calculée à partir de la MAC",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Justement non : elle est aléatoire, pour ne pas être pistée."
+        }
+      ]
+    },
+    {
+      "id": "q046",
+      "chapter": "06",
+      "source": "TD IPv6",
+      "is_annale": false,
+      "stem": "Durée de vie des adresses IPv6 (commande ip -6 addr) :",
+      "note": "",
+      "options": [
+        {
+          "text": "quand preferred_lft arrive à 0, l'adresse devient « deprecated »",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Corrigé du TD."
+        },
+        {
+          "text": "une adresse deprecated reste utilisable pour les connexions existantes mais pas pour les nouvelles",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Corrigé du TD."
+        },
+        {
+          "text": "quand valid_lft arrive à 0, l'adresse est supprimée",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "valid_lft = durée de vie totale."
+        },
+        {
+          "text": "l'adresse de bouclage ::1 et l'adresse lien local ont une durée de vie infinie",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "« valid_lft forever »."
+        },
+        {
+          "text": "les adresses globales ont une durée de vie infinie",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Elles ont une durée limitée (30 jours par défaut dans le cours), renouvelée par les annonces du routeur."
+        },
+        {
+          "text": "une adresse deprecated est supprimée immédiatement",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Elle est seulement évitée pour les nouvelles connexions."
+        }
+      ]
+    },
+    {
+      "id": "q047",
+      "chapter": "06",
+      "source": "TD IPv6",
+      "is_annale": false,
+      "stem": "La commande ip -6 route show affiche « default via fe80::207:cbff:feb0:e5b4 dev wlan0 » et ip route show affiche « default via 192.168.20.1 ». Indiquez les affirmations correctes :",
+      "note": "",
+      "options": [
+        {
+          "text": "en IPv6, le routeur par défaut est désigné par son adresse lien local",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est normal en IPv6 : c'est l'adresse source des annonces du routeur."
+        },
+        {
+          "text": "IPv4 et IPv6 ont des tables de routage indépendantes",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Corrigé du TD : chaque version a sa propre table."
+        },
+        {
+          "text": "le routeur par défaut IPv4 est 192.168.20.1",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Ligne « default via »."
+        },
+        {
+          "text": "une adresse fe80:: ne peut pas servir de passerelle",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Elle sert justement de passerelle, puisque le routeur est sur le même lien."
+        },
+        {
+          "text": "le routeur par défaut IPv6 doit obligatoirement avoir la même adresse que le routeur IPv4",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ce sont deux protocoles et deux tables distincts."
+        }
+      ]
+    },
+    {
+      "id": "q048",
+      "chapter": "06",
+      "source": "TD IPv6",
+      "is_annale": false,
+      "stem": "Un paquet « Router Advertisement » (annonce de routeur) :",
+      "note": "",
+      "options": [
+        {
+          "text": "est un paquet ICMPv6",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Il fait partie de la découverte de voisins (NDP)."
+        },
+        {
+          "text": "permet au routeur d'annoncer sa présence",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le poste en déduit son routeur par défaut."
+        },
+        {
+          "text": "contient le préfixe du réseau, qui permet aux postes de se choisir une adresse",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Ex. : <code>2a01:e35:8b04:160::/64</code>."
+        },
+        {
+          "text": "peut contenir les serveurs DNS récursifs à utiliser et le MTU",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Ex. : <code>2a01:e00::2</code>, <code>2a01:e00::1</code> et MTU 1480."
+        },
+        {
+          "text": "est envoyé à l'adresse multicast ff02::1 (tous les nœuds)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Adresse multicast : tous les nœuds du lien."
+        },
+        {
+          "text": "impose un serveur DHCPv6 pour que les postes obtiennent une IPv6",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Non : grâce au préfixe annoncé, les postes s'autoconfigurent."
+        },
+        {
+          "text": "est envoyé en broadcast à 255.255.255.255",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le broadcast n'existe pas en IPv6, et 255.255.255.255 est une adresse IPv4."
+        },
+        {
+          "text": "est un paquet ARP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "ARP n'existe pas en IPv6."
+        }
+      ]
+    },
+    {
+      "id": "q049",
+      "chapter": "06",
+      "source": "TD IPv6",
+      "is_annale": false,
+      "stem": "Sollicitation de voisin (Neighbor Solicitation) et annonce de voisin (Neighbor Advertisement) :",
+      "note": "",
+      "options": [
+        {
+          "text": "la sollicitation cherche l'adresse MAC d'une machine dont on connaît l'IPv6",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours / TD."
+        },
+        {
+          "text": "l'annonce de voisin répond en donnant l'adresse MAC demandée",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Option « Target link-layer address »."
+        },
+        {
+          "text": "ce processus joue le même rôle qu'ARP en IPv4",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Il sert aussi au DAD (vérifier qu'une adresse est unique)."
+        },
+        {
+          "text": "la sollicitation est envoyée à une adresse multicast ff02::1:ffXX:XXXX construite à partir de l'adresse cherchée",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Ex. : <code>ff02::1:ffb6:2a57</code>, avec la MAC <code>33:33:ff:b6:2a:57</code>."
+        },
+        {
+          "text": "la sollicitation est diffusée en broadcast comme une requête ARP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est la différence avec ARP : multicast ciblé, pas de broadcast."
+        },
+        {
+          "text": "l'annonce de voisin est diffusée à toutes les machines",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Elle est envoyée directement à la machine qui a posé la question."
+        }
+      ]
+    },
+    {
+      "id": "q050",
+      "chapter": "06",
+      "source": "Cours IPv6",
+      "is_annale": false,
+      "stem": "Les adresses multicast IPv6 :",
+      "note": "",
+      "options": [
+        {
+          "text": "commencent par ff",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Préfixe <code>ff00::/8</code>."
+        },
+        {
+          "text": "remplacent le broadcast d'IPv4",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le broadcast n'existe plus en IPv6."
+        },
+        {
+          "text": "un paquet multicast est remis à une seule machine, la plus proche",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ça, c'est l'anycast : le paquet est remis à un des membres du groupe."
+        },
+        {
+          "text": "le broadcast existe toujours en IPv6",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Il a disparu."
+        },
+        {
+          "text": "le paquet est remis à toutes les interfaces du groupe",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "permettent par exemple de s'adresser à tous les serveurs DHCP ou à tous les routeurs",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Exemples du cours."
+        }
+      ]
+    },
+    {
+      "id": "q051",
+      "chapter": "06",
+      "source": "Cours IPv6",
+      "is_annale": false,
+      "stem": "Une machine IPv6 peut obtenir son adresse :",
+      "note": "",
+      "options": [
+        {
+          "text": "par configuration statique (manuelle)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "1re méthode du cours."
+        },
+        {
+          "text": "par DHCPv6 (configuration avec état), le poste étant identifié par son DUID",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "En IPv4, DHCP identifie le poste par sa MAC ; en DHCPv6, par le DUID."
+        },
+        {
+          "text": "par autoconfiguration sans état, à partir du préfixe annoncé par le routeur",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "SLAAC : pas besoin de serveur."
+        },
+        {
+          "text": "uniquement par DHCPv6",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Trois méthodes possibles."
+        },
+        {
+          "text": "uniquement par ARP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "ARP n'existe pas en IPv6."
+        }
+      ]
+    },
+    {
+      "id": "q052",
+      "chapter": "06",
+      "source": "TD IPv6",
+      "is_annale": false,
+      "stem": "L'administrateur d'un réseau s'est vu attribuer le préfixe 2001:db8:1:a000::/60.",
+      "note": "",
+      "options": [
+        {
+          "text": "la station 2001:db8:1:a004:12ad:5125:ffa3:45e3 appartient à ce réseau",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "/60 fixe 15 chiffres : le 4e groupe va de <code>a000</code> à <code>a00f</code>."
+        },
+        {
+          "text": "la station 2001:db8:1:a010:504b:d70c:f78e:8b46 appartient à ce réseau",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "<code>a010</code> est au-delà de <code>a00f</code>."
+        },
+        {
+          "text": "la station 2001:db8:1:a08:1:fe74:060d:3495 appartient à ce réseau",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "<code>a08</code> = <code>0a08</code> : piège des zéros de tête."
+        },
+        {
+          "text": "la dernière adresse valide est 2001:db8:1:a00f:ffff:ffff:ffff:ffff",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Tout à f après le préfixe."
+        },
+        {
+          "text": "le dernier préfixe de largeur 64 bits est 2001:db8:1:a00f::/64",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Les /64 vont de a000 à a00f."
+        },
+        {
+          "text": "on peut définir 16 préfixes de largeur 64 bits",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "64 − 60 = 4 bits libres, 2<sup>4</sup> = 16."
+        },
+        {
+          "text": "on peut définir 256 préfixes de largeur 64 bits",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ce serait vrai pour un /56."
+        }
+      ]
+    },
+    {
+      "id": "q053",
+      "chapter": "06",
+      "source": "Cours IPv6",
+      "is_annale": false,
+      "stem": "Structure d'une adresse IPv6 globale :",
+      "note": "",
+      "options": [
+        {
+          "text": "le préfixe global de routage (souvent 48 bits) est fourni par le FAI",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "l'identifiant de sous-réseau fait souvent 16 bits",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "48 + 16 = 64 bits de préfixe réseau."
+        },
+        {
+          "text": "l'identifiant d'interface (IID) fait 64 bits et identifie la machine",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "la notation /nn indique la longueur du préfixe réseau",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Comme le CIDR en IPv4."
+        },
+        {
+          "text": "l'identifiant d'interface fait 32 bits",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "64 bits."
+        },
+        {
+          "text": "le préfixe réseau d'un réseau local fait en général 96 bits",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "En général 64 bits."
+        }
+      ]
+    },
+    {
+      "id": "q054",
+      "chapter": "06",
+      "source": "Cours IPv6",
+      "is_annale": false,
+      "stem": "Forme canonique d'une adresse IPv6 :",
+      "note": "",
+      "options": [
+        {
+          "text": "les chiffres hexadécimaux sont en minuscules",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "on supprime les zéros en tête de chaque groupe",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "« :: » remplace la plus longue suite de groupes nuls (la plus à gauche en cas d'égalité)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours : la série la plus longue, la plus à gauche en cas d'égalité."
+        },
+        {
+          "text": "si on précise un port, l'adresse est entre crochets",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Ex. : <code>[2001:db8::1]:80</code>."
+        },
+        {
+          "text": "« :: » sert aussi à remplacer un seul groupe nul",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Règle de la forme canonique (RFC 5952) : un seul groupe nul s'écrit 0."
+        },
+        {
+          "text": "on écrit les chiffres en majuscules",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Minuscules."
+        }
+      ]
+    },
+    {
+      "id": "q055",
+      "chapter": "06",
+      "source": "Cours IPv6",
+      "is_annale": false,
+      "stem": "Types et préfixes réservés :",
+      "note": "",
+      "options": [
+        {
+          "text": "les adresses globales (2000::/3) sont uniques sur tout internet et commencent par 2 ou 3",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "les adresses « localement restreintes » (fec0::/10) étaient l'équivalent des adresses privées d'IPv4 et sont obsolètes",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "2001:db8::/32 est réservé à la documentation",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "2002::/16 est réservé au mécanisme de transition 6to4",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "3ffe::/16 était le préfixe du réseau expérimental 6bone, arrêté en 2006",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "une adresse anycast désigne un groupe, mais le paquet est remis à un seul des membres",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "fe80::/10 est l'équivalent des adresses privées 192.168.x.x",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Une lien local n'est jamais routée. L'équivalent des privées était fec0::/10."
+        }
+      ]
+    },
+    {
+      "id": "q056",
+      "chapter": "06",
+      "source": "Cours IPv6",
+      "is_annale": false,
+      "stem": "Cycle de vie d'une adresse IPv6 :",
+      "note": "",
+      "options": [
+        {
+          "text": "une interface peut avoir plusieurs adresses valides en même temps",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours (renumérotation)."
+        },
+        {
+          "text": "une adresse est attribuée à une interface pour une durée limitée, 30 jours par défaut",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "l'adresse lien local a une durée de vie illimitée",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "avant d'être utilisée, une adresse passe par l'état DAD (vérification d'unicité)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "États du cours : DAD, préféré, déprécié."
+        },
+        {
+          "text": "une adresse préférée s'utilise sans restriction",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "une adresse dépréciée n'est plus utilisée pour les nouvelles connexions",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "une adresse dépréciée coupe immédiatement les connexions en cours",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Seules les nouvelles connexions l'évitent."
+        }
+      ]
+    },
+    {
+      "id": "q057",
+      "chapter": "06",
+      "source": "Cours IPv6",
+      "is_annale": false,
+      "stem": "Autoconfiguration d'une adresse IPv6 :",
+      "note": "",
+      "options": [
+        {
+          "text": "la 1re étape est la mise en place d'une adresse lien local, avec vérification d'unicité",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "avec son adresse lien local, la machine peut communiquer avec les hôtes de son réseau",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "la machine obtient ensuite les informations de son routeur, puis choisit elle-même son IP (autoconfiguration sans état)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "le routeur par défaut est l'adresse source du paquet d'annonce de routeur",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "les DNS peuvent être obtenus via DHCP ou via les annonces de routeur",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours (la méthode via anycast est abandonnée)."
+        },
+        {
+          "text": "un serveur DHCPv6 est obligatoire pour obtenir une adresse globale",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans état : c'est l'hôte qui choisit son IP."
+        }
+      ]
+    },
+    {
+      "id": "q058",
+      "chapter": "06",
+      "source": "Cours IPv6",
+      "is_annale": false,
+      "stem": "La découverte de voisins (NDP) :",
+      "note": "",
+      "options": [
+        {
+          "text": "remplace ARP",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "sert à obtenir l'adresse MAC d'un voisin",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "sert à détecter les adresses IP dupliquées",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours : c'est le DAD."
+        },
+        {
+          "text": "utilise des messages ICMPv6 : sollicitation de voisin (NS) et annonce de voisin (NA)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "envoie en général ses messages à une adresse multicast, pas en broadcast",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "attribue les adresses IP comme un serveur DHCP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "NDP ne distribue pas d'adresses."
+        }
+      ]
+    },
+    {
+      "id": "q059",
+      "chapter": "06",
+      "source": "Cours IPv6",
+      "is_annale": false,
+      "stem": "Le DAD (Duplicate Address Detection) :",
+      "note": "",
+      "options": [
+        {
+          "text": "vérifie qu'aucune autre machine n'utilise déjà l'adresse",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Détection d'adresse dupliquée."
+        },
+        {
+          "text": "utilise la découverte de voisins (messages NS et NA)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "est utile car, en autoconfiguration, c'est l'hôte qui choisit lui-même son IP",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Aucun serveur central ne garantit l'unicité."
+        },
+        {
+          "text": "est l'état d'une adresse avant qu'elle ne devienne « préférée »",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "États du cours : DAD, préféré, déprécié."
+        },
+        {
+          "text": "attribue l'adresse IP à la machine",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Il vérifie seulement."
+        },
+        {
+          "text": "utilise le protocole ARP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "ARP n'existe pas en IPv6."
+        }
+      ]
+    },
+    {
+      "id": "q060",
+      "chapter": "07",
+      "source": "Annale",
+      "is_annale": true,
+      "stem": "la lettre C dans DICP représente",
+      "note": "",
+      "options": [
+        {
+          "text": "c'est l'un des 4 modes de chiffrements",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "DICP sont des besoins (critères) de sécurité, pas des modes de chiffrement."
+        },
+        {
+          "text": "le mot Chiffrement",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le chiffrement est un moyen d'assurer la confidentialité, pas le critère."
+        },
+        {
+          "text": "Cohérence protégeant des modifications involontaires",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Inventé ; protéger des modifications relève de l'Intégrité."
+        },
+        {
+          "text": "le mot Cryptage",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ce n'est pas le critère."
+        },
+        {
+          "text": "le mot Confidentialité",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "D = Disponibilité, I = Intégrité, C = Confidentialité, P = Preuve."
+        }
+      ]
+    },
+    {
+      "id": "q061",
+      "chapter": "07",
+      "source": "Cours 07",
+      "is_annale": false,
+      "stem": "Le modèle DICP classe les besoins de sécurité d'un actif selon quatre critères :",
+      "note": "",
+      "options": [
+        {
+          "text": "Disponibilité : l'information doit être accessible et utilisable au moment voulu par les personnes autorisées",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Définition du cours."
+        },
+        {
+          "text": "Intégrité : l'information doit être exacte, complète et ne pouvoir être modifiée que par des personnes autorisées",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Définition du cours."
+        },
+        {
+          "text": "Confidentialité : l'accès à l'information doit être limité aux personnes habilitées",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Définition du cours."
+        },
+        {
+          "text": "Preuve : il doit être possible de prouver qui a accédé à l'information, qui l'a modifiée, quand",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Non-répudiation et traçabilité : reconstituer les événements."
+        },
+        {
+          "text": "D comme Données",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Inventé."
+        },
+        {
+          "text": "P comme Protection",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Inventé : P = Preuve."
+        },
+        {
+          "text": "DICP désigne quatre modes de chiffrement",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ce sont des besoins de sécurité."
+        }
+      ]
+    },
+    {
+      "id": "q062",
+      "chapter": "07",
+      "source": "Cours 07",
+      "is_annale": false,
+      "stem": "À propos des besoins de sécurité DICP :",
+      "note": "",
+      "options": [
+        {
+          "text": "ils sont définis par actif et par contexte métier",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Point clé du cours."
+        },
+        {
+          "text": "ils ne sont jamais définis par la technologie utilisée",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Point clé du cours."
+        },
+        {
+          "text": "deux systèmes techniquement identiques peuvent avoir des profils DICP opposés",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Ex. du cours : un même serveur de fichiers chez un particulier ou chez un cabinet d'avocats."
+        },
+        {
+          "text": "un même matériel a toujours le même profil DICP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le profil dépend de ce que le système porte et de son contexte."
+        },
+        {
+          "text": "des données publiques par nature ont un besoin de confidentialité faible",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Leur diffusion peut même être l'objectif du service."
+        },
+        {
+          "text": "des données de santé ont un besoin de confidentialité très fort",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Catégorie particulière du RGPD."
+        },
+        {
+          "text": "on évalue chaque critère par une note, sans avoir besoin de la justifier",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le cours insiste : la justification compte plus que la note."
+        }
+      ]
+    },
+    {
+      "id": "q063",
+      "chapter": "07",
+      "source": "Cours 07",
+      "is_annale": false,
+      "stem": "Associez chaque incident au critère DICP atteint :",
+      "note": "",
+      "options": [
+        {
+          "text": "le service est en panne pendant une journée : atteinte à la Disponibilité",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Il n'est plus accessible au moment voulu."
+        },
+        {
+          "text": "une donnée est modifiée par une personne non autorisée : atteinte à l'Intégrité",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Elle n'est plus exacte."
+        },
+        {
+          "text": "un fichier confidentiel est publié sur internet : atteinte à la Confidentialité",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Accessible à des non-habilités."
+        },
+        {
+          "text": "impossible de savoir qui a modifié un dossier : atteinte à la Preuve",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Plus de traçabilité."
+        },
+        {
+          "text": "une fuite de données est une atteinte à la Disponibilité",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Les données restent disponibles : c'est la Confidentialité."
+        },
+        {
+          "text": "une panne de disque est une atteinte à la Confidentialité",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est la Disponibilité (et l'intégrité si des données sont perdues)."
+        }
+      ]
+    },
+    {
+      "id": "q064",
+      "chapter": "07",
+      "source": "Cours 07",
+      "is_annale": false,
+      "stem": "Associez chaque mesure au critère qu'elle protège surtout :",
+      "note": "",
+      "options": [
+        {
+          "text": "redondance (RAID) : continuité de service, donc Disponibilité",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Exemple du cours sur les pannes de disques."
+        },
+        {
+          "text": "sauvegardes : restaurer les données après une perte",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours ; chez un particulier, c'est le vrai besoin (sauvegardes 3-2-1)."
+        },
+        {
+          "text": "chiffrement : Confidentialité",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours : chiffrement au repos et en transport pour les données confidentielles."
+        },
+        {
+          "text": "journalisation des accès : Preuve",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "On peut retracer qui a fait quoi, et quand."
+        },
+        {
+          "text": "le chiffrement garantit la disponibilité",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Il protège la confidentialité."
+        }
+      ]
+    },
+    {
+      "id": "q065",
+      "chapter": "07",
+      "source": "Cours 07",
+      "is_annale": false,
+      "stem": "La sécurité informatique :",
+      "note": "",
+      "options": [
+        {
+          "text": "se résume à installer des outils : pare-feu, antivirus, EDR, détection d'intrusion",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est la confusion que le cours dénonce."
+        },
+        {
+          "text": "est la détermination d'une politique de sécurité permettant de garantir la pérennité de l'entreprise",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Définition du cours."
+        },
+        {
+          "text": "utilise les outils pour appliquer la politique de sécurité",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Les outils servent à l'application de la politique."
+        },
+        {
+          "text": "doit réduire le risque couru par les valeurs de l'entreprise jusqu'à un niveau acceptable",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Rôle de la politique de sécurité."
+        },
+        {
+          "text": "vise un risque nul",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le but est un niveau de risque acceptable."
+        },
+        {
+          "text": "commence par déterminer les valeurs de l'entreprise",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "1re étape de la construction d'une politique de sécurité."
+        }
+      ]
+    },
+    {
+      "id": "q066",
+      "chapter": "07",
+      "source": "Cours 07",
+      "is_annale": false,
+      "stem": "Une valeur (actif critique, bien essentiel) d'une entreprise :",
+      "note": "",
+      "options": [
+        {
+          "text": "est un élément dont la perte, la destruction, la divulgation ou la compromission mettrait en péril la mission de l'entreprise",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Définition du cours."
+        },
+        {
+          "text": "est appelée « bien essentiel » dans les méthodes comme EBIOS",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Vocabulaire du cours."
+        },
+        {
+          "text": "n'est presque jamais un serveur ou un logiciel",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est ce que le serveur porte ou permet qui est la valeur."
+        },
+        {
+          "text": "un serveur est en général un actif de soutien, remplaçable",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "se repère avec la question « et si ça disparaissait demain matin ? »",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Si l'entreprise serait en grave difficulté, c'est un bien essentiel."
+        },
+        {
+          "text": "est presque toujours un serveur ou un logiciel",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "C'est l'inverse."
+        },
+        {
+          "text": "la base clients et les résultats de R&D non brevetés sont des exemples de valeurs",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Exemples du cours."
+        }
+      ]
+    },
+    {
+      "id": "q067",
+      "chapter": "07",
+      "source": "Cours 07",
+      "is_annale": false,
+      "stem": "EBIOS :",
+      "note": "",
+      "options": [
+        {
+          "text": "est une méthode d'analyse et de gestion des risques",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "est proposée par l'ANSSI",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "est un antivirus",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        },
+        {
+          "text": "est un protocole de chiffrement",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Sans rapport."
+        }
+      ]
+    },
+    {
+      "id": "q068",
+      "chapter": "07",
+      "source": "Cours 07",
+      "is_annale": false,
+      "stem": "Danger et risque :",
+      "note": "",
+      "options": [
+        {
+          "text": "un risque est un danger associé à la probabilité qu'il arrive",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Définition du cours."
+        },
+        {
+          "text": "un danger très grave mais très improbable (une météorite) représente un risque faible",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Exemple du cours : danger énorme, probabilité infime."
+        },
+        {
+          "text": "les mesures à prendre dépendent de l'impact du danger et de sa probabilité d'apparition",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Cours."
+        },
+        {
+          "text": "un risque faible est un risque nul",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Exemple des distances de sécurité : risque faible mais pas nul."
+        },
+        {
+          "text": "danger et risque sont synonymes",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Le risque ajoute la probabilité au danger."
+        },
+        {
+          "text": "un danger dont la probabilité est élevée et l'impact important doit être traité",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Ex. du cours : pannes de disques sur plusieurs années, d'où RAID et sauvegardes."
+        }
+      ]
+    },
+    {
+      "id": "q069",
+      "chapter": "bonus",
+      "source": "Annale (SSH)",
+      "is_annale": true,
+      "stem": "avec ssh, le fichier known_hosts",
+      "note": "",
+      "options": [
+        {
+          "text": "joue un rôle dans le modèle TOFU",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Trust On First Use : à la 1re connexion, on accepte la clé du serveur et on la mémorise dans known_hosts."
+        },
+        {
+          "text": "contient les clés privées des machines clientes autorisées à se connecter sur un serveur",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ni privées, ni clientes."
+        },
+        {
+          "text": "contient les clés secrètes des machines server ssh connues",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Les serveurs n'ont pas de « clé secrète » dans ce fichier."
+        },
+        {
+          "text": "contient les clés publiques des machines server ssh connues",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Elles permettent de reconnaître le serveur aux connexions suivantes."
+        },
+        {
+          "text": "le TOFU n'a rien à voir avec SSH",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Si, c'est le modèle de confiance de known_hosts."
+        },
+        {
+          "text": "contient les clés publiques des machines clientes autorisées à se connecter sur un serveur",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Ça, c'est le fichier authorized_keys (côté serveur)."
+        }
+      ]
+    },
+    {
+      "id": "q070",
+      "chapter": "bonus",
+      "source": "TP SSH",
+      "is_annale": false,
+      "stem": "Authentification SSH par clé :",
+      "note": "",
+      "options": [
+        {
+          "text": "ssh-keygen crée un couple clé privée / clé publique",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Ex. : <code>ssh-keygen -t ed25519</code>."
+        },
+        {
+          "text": "la clé publique du client est ajoutée au fichier ~/.ssh/authorized_keys du serveur",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Avec <code>ssh-copy-id</code>."
+        },
+        {
+          "text": "la clé privée peut être protégée par une passphrase",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Utile si elle est volée."
+        },
+        {
+          "text": "dans authorized_keys, on peut limiter la commande exécutée (command=) ou l'IP d'origine (from=)",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Corrigé du TP."
+        },
+        {
+          "text": "la clé privée est copiée sur le serveur",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "La clé privée ne quitte jamais le client."
+        },
+        {
+          "text": "ssh -L 60022:IPstation1:22 IPstation2 redirige le port local 60022 vers le port 22 de station1 à travers station2",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Redirection de port locale."
+        }
+      ]
+    },
+    {
+      "id": "q071",
+      "chapter": "04",
+      "source": "Fiche de révision",
+      "is_annale": false,
+      "stem": "Les VLAN (réseaux locaux virtuels) :",
+      "note": "Retiens : VLAN = plusieurs réseaux isolés sur les mêmes switchs. C'est une technique de segmentation, avec le pare-feu qui filtre les flux entre les zones.",
+      "options": [
+        {
+          "text": "permettent de découper un même switch en plusieurs réseaux isolés les uns des autres",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "C'est le principe : des réseaux virtuels créés sur les switchs, sans câblage séparé."
+        },
+        {
+          "text": "sont une technique de segmentation réseau",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Le cours cite deux techniques de segmentation : les VLAN et le pare-feu."
+        },
+        {
+          "text": "pour passer d'un VLAN à un autre, le trafic doit traverser un routeur ou un pare-feu, où l'on peut filtrer les flux",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Les VLAN sont isolés entre eux : la communication passe par un équipement de niveau 3, qui sert de point de contrôle."
+        },
+        {
+          "text": "nécessitent un switch physique différent pour chaque VLAN",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Faux : justement, les VLAN sont virtuels et plusieurs VLAN cohabitent sur le même switch."
+        },
+        {
+          "text": "chiffrent les communications entre les postes",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Faux : un VLAN isole, il ne chiffre rien."
+        },
+        {
+          "text": "servent à attribuer les adresses IP des postes",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Faux : c'est le rôle de DHCP."
+        }
+      ]
+    },
+    {
+      "id": "q072",
+      "chapter": "04",
+      "source": "Fiche de révision",
+      "is_annale": false,
+      "stem": "Pour segmenter un réseau, on peut utiliser :",
+      "note": "Retiens : réseau à plat = un poste compromis et tout le SI l'est. On segmente avec des VLAN et un pare-feu, et on isole les serveurs joignables depuis internet dans une DMZ.",
+      "options": [
+        {
+          "text": "des VLAN, c'est-à-dire des réseaux virtuels sur les switchs",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Première technique de segmentation citée dans le cours."
+        },
+        {
+          "text": "un pare-feu qui filtre les flux entre les zones",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Deuxième technique : sans filtrage, segmenter ne sert à rien."
+        },
+        {
+          "text": "une DMZ pour isoler les serveurs accessibles depuis internet",
+          "correct": true,
+          "doubtful": false,
+          "explanation": "Si le serveur web est piraté, le pirate reste coincé dans la DMZ et n'atteint pas le réseau interne."
+        },
+        {
+          "text": "un réseau à plat",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Faux : c'est l'inverse de la segmentation. Un poste compromis et tout le SI l'est."
+        },
+        {
+          "text": "un serveur DHCP",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Faux : DHCP distribue des adresses IP, il n'isole pas les zones."
+        },
+        {
+          "text": "l'adresse de bouclage ::1",
+          "correct": false,
+          "doubtful": false,
+          "explanation": "Faux : ::1 sert à joindre sa propre machine, rien à voir avec la segmentation."
+        }
+      ]
+    }
+  ]
+}
