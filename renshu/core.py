@@ -220,12 +220,19 @@ def blank_option() -> dict:
 
 
 def next_id(questions: list) -> str:
+    """Identifiant suivant, avec le préfixe déjà utilisé par la matière (q001… en réseau, w001… en admin sys)."""
+    prefix = "q"
+    for q in questions:
+        m = re.fullmatch(r"([a-z]+)\d+", str(q.get("id", "")))
+        if m:
+            prefix = m.group(1)
+            break
     n = 0
     for q in questions:
-        m = re.fullmatch(r"q(\d+)", str(q.get("id", "")))
+        m = re.fullmatch(re.escape(prefix) + r"(\d+)", str(q.get("id", "")))
         if m:
             n = max(n, int(m.group(1)))
-    return f"q{n + 1:03d}"
+    return f"{prefix}{n + 1:03d}"
 
 
 def normalize_db(raw: dict) -> dict:
@@ -286,6 +293,32 @@ def filter_questions(questions: list, chapters=None, annales_only: bool = False)
     return [q for q in questions
             if (not chapters or q["chapter"] in chapters)
             and (not annales_only or q.get("is_annale"))]
+
+
+def series_questions(questions: list, spec: dict) -> list:
+    """Questions d'un QCM prêt. spec : {"all"} | {"annales"} | {"sources": [...]} | {"chapter_prefix": "2."}."""
+    if spec.get("all"):
+        return list(questions)
+    if spec.get("annales"):
+        return [q for q in questions if q.get("is_annale")]
+    if spec.get("sources"):
+        return [q for q in questions if q.get("source") in spec["sources"]]
+    if spec.get("chapter_prefix"):
+        return [q for q in questions if str(q["chapter"]).startswith(spec["chapter_prefix"])]
+    return []
+
+
+def annales(questions: list, chapters=None) -> list:
+    """Questions déjà tombées (is_annale), triées par chapitre puis dans l'ordre du fichier."""
+    pool = filter_questions(questions, chapters, annales_only=True)
+    return sorted(pool, key=lambda q: str(q["chapter"]))  # tri stable : garde l'ordre du fichier
+
+
+def last_status(card: dict | None) -> str | None:
+    """Résultat du dernier essai : "ok", "ko", ou None si jamais tentée."""
+    if not card or not card.get("seen"):
+        return None
+    return "ok" if card.get("streak", 0) > 0 else "ko"
 
 
 def shuffled_view(question: dict, rng: random.Random) -> list[int]:
