@@ -184,7 +184,7 @@ class Donnees(unittest.TestCase):
     def test_vraies_questions_valides(self):
         raw = json.loads((ROOT / "data" / "questions.json").read_text(encoding="utf-8"))
         db = core.normalize_db(raw)
-        self.assertEqual(len(db["questions"]), 54)
+        self.assertEqual(len(db["questions"]), 72)
         for q in db["questions"]:
             self.assertIn(q["chapter"], db["chapters"])
 
@@ -213,7 +213,7 @@ class Stockage(unittest.TestCase):
             bad.write_text('{"foo": 1}', encoding="utf-8")
             with self.assertRaises(ValueError):
                 s.import_file(str(bad), replace=True)
-            self.assertEqual(len(s.questions), 54)
+            self.assertEqual(len(s.questions), 72)
             self.assertFalse((Path(d) / "sauvegardes").exists())
 
     def test_import_remplace_avec_sauvegarde(self):
@@ -225,12 +225,12 @@ class Stockage(unittest.TestCase):
             self.assertEqual(len(Store(Path(d)).questions), 1)
             backups = list((Path(d) / "sauvegardes").glob("questions_*avant-import*.json"))
             self.assertEqual(len(backups), 1)
-            self.assertEqual(len(json.loads(backups[0].read_text(encoding="utf-8"))["questions"]), 54)
+            self.assertEqual(len(json.loads(backups[0].read_text(encoding="utf-8"))["questions"]), 72)
 
     def test_cycle_complet(self):
         with tempfile.TemporaryDirectory() as d:
             s = Store(Path(d))
-            self.assertEqual(len(s.questions), 54)
+            self.assertEqual(len(s.questions), 72)
             qid = s.questions[0]["id"]
             s.record_answer(qid, False)
             r = [G(s.questions[0], [])]
@@ -240,7 +240,7 @@ class Stockage(unittest.TestCase):
             self.assertEqual(s2.history[-1]["mode"], "exam")
             out = Path(d) / "export.json"
             s2.export_file(str(out))
-            self.assertEqual(len(json.loads(out.read_text(encoding="utf-8"))["questions"]), 54)
+            self.assertEqual(len(json.loads(out.read_text(encoding="utf-8"))["questions"]), 72)
 
     def test_progression_illisible_sauvegardee(self):
         with tempfile.TemporaryDirectory() as d:
@@ -248,6 +248,135 @@ class Stockage(unittest.TestCase):
             s = Store(Path(d))
             self.assertEqual(s.stats, {})
             self.assertTrue(list(Path(d).glob("progression-illisible-*.json")))
+
+
+class Annales(unittest.TestCase):
+    QS = [{"id": "a", "chapter": "06", "is_annale": True}, {"id": "b", "chapter": "04", "is_annale": False},
+          {"id": "c", "chapter": "05", "is_annale": True}, {"id": "d", "chapter": "06", "is_annale": True},
+          {"id": "e", "chapter": "04", "is_annale": True}]
+
+    def test_tri_par_chapitre_et_ordre_du_fichier(self):
+        self.assertEqual([q["id"] for q in core.annales(self.QS)], ["e", "c", "a", "d"])
+
+    def test_filtre_chapitre(self):
+        self.assertEqual([q["id"] for q in core.annales(self.QS, ["06"])], ["a", "d"])
+
+    def test_dernier_essai(self):
+        self.assertIsNone(core.last_status(None))
+        self.assertIsNone(core.last_status(core.empty_card()))
+        self.assertEqual(core.last_status(core.review(None, True)), "ok")
+        self.assertEqual(core.last_status(core.review(core.review(None, True), False)), "ko")
+
+    def test_annales_du_fichier_fourni(self):
+        db = core.normalize_db(json.loads((ROOT / "data" / "questions.json").read_text(encoding="utf-8")))
+        ann = core.annales(db["questions"])
+        self.assertTrue(ann and all(q["is_annale"] for q in ann))
+        self.assertEqual([q["chapter"] for q in ann], sorted(q["chapter"] for q in ann))
+
+
+class Cours(unittest.TestCase):
+    def test_fiches_fournies(self):
+        for sub, codes in (("", ("04", "05", "06", "07")), ("adminsys", ("1.1", "1.7", "2.1", "2.9"))):
+            folder = ROOT / "data" / sub if sub else ROOT / "data"
+            self._check(json.loads((folder / "cours.json").read_text(encoding="utf-8"))["fiches"],
+                        json.loads((folder / "questions.json").read_text(encoding="utf-8")), codes)
+
+    def _check(self, fiches, db, codes):
+        for code in codes:
+            self.assertIn(code, fiches)
+        self.assertEqual(set(fiches), set(db["chapters"]) & set(fiches))
+        for code, f in fiches.items():
+            self.assertIn(code, db["chapters"])
+            self.assertTrue(f["sections"])
+            for sec in f["sections"]:
+                self.assertTrue(sec["title"] and sec["points"])
+                for pt in sec["points"]:
+                    self.assertTrue(pt["text"].strip())
+                    # seules les balises autorisées survivent : rien ne doit être échappé en &lt;
+                    self.assertNotIn("&lt;", core.safe_html(pt["text"]), pt["text"])
+
+    def test_fiche_perso_prioritaire_et_fichier_illisible(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = Store(Path(d))
+            self.assertIn("04", s.fiches())
+            (Path(d) / "cours.json").write_text('{"fiches": {"99": {"sections": []}}}', encoding="utf-8")
+            self.assertEqual(list(s.fiches()), ["99"])
+            (Path(d) / "cours.json").write_text("{cassé", encoding="utf-8")
+            self.assertIn("04", s.fiches())
+
+
+class Matieres(unittest.TestCase):
+    def test_admin_sys_fourni(self):
+        db = core.normalize_db(json.loads((ROOT / "data" / "adminsys" / "questions.json").read_text(encoding="utf-8")))
+        self.assertEqual(len(db["questions"]), 136)
+        self.assertTrue(all(q["id"].startswith("w") for q in db["questions"]))
+        self.assertTrue(all(q["chapter"] in db["chapters"] for q in db["questions"]))
+        self.assertEqual(core.next_id(db["questions"]), "w137")
+
+    def test_progression_separee_par_matiere(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = Store(Path(d))
+            self.assertEqual(s.subject["id"], "reseau")
+            s.record_answer("q001", True)
+            s.settings["train_count"] = 7
+            s.save_progress()
+            s.switch_subject("adminsys")
+            self.assertEqual(len(s.questions), 136)
+            self.assertEqual(s.stats, {})
+            s.record_answer("w001", False)
+            s.save_progress()
+            self.assertIn("1.1", s.fiches())
+            # réouverture : on revient sur la dernière matière, les réglages sont communs
+            s2 = Store(Path(d))
+            self.assertEqual(s2.subject["id"], "adminsys")
+            self.assertEqual(list(s2.stats), ["w001"])
+            self.assertEqual(s2.settings["train_count"], 7)
+            s2.switch_subject("reseau")
+            self.assertEqual(list(s2.stats), ["q001"])
+            self.assertIn("04", s2.fiches())
+
+    def test_sauvegardes_separees(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = Store(Path(d), "adminsys")
+            self.assertTrue(s.backup_questions("test").name.startswith("adminsys_questions_"))
+            s.switch_subject("reseau")
+            self.assertTrue(s.daily_backup().name.startswith("questions_"))
+
+    def test_matiere_inconnue(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(Store(Path(d), "inconnue").subject["id"], "reseau")
+
+
+class QcmPrets(unittest.TestCase):
+    def test_series_admin_sys(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = Store(Path(d), "adminsys")
+            got = {sp["title"]: len(qs) for sp, qs in s.series()}
+            self.assertEqual(got["Partie 1 Windows – le QCM de 25"], 25)
+            self.assertEqual(got["Partie 1 Windows – version longue (25)"], 25)
+            self.assertEqual(got["Tout Active Directory"], 49)
+            self.assertEqual(got["Grand QCM : Windows + Active Directory"], 136)
+            s.switch_subject("reseau")
+            got = {sp["title"]: len(qs) for sp, qs in s.series()}
+            self.assertEqual(got["Les annales"], 16)
+            self.assertEqual(got["Grand QCM : tout le réseau"], 72)
+
+    def test_series_questions(self):
+        qs = [{"id": "a", "chapter": "1.1", "source": "X", "is_annale": True},
+              {"id": "b", "chapter": "2.3", "source": "Y", "is_annale": False}]
+        ids = lambda sp: [q["id"] for q in core.series_questions(qs, sp)]
+        self.assertEqual(ids({"all": True}), ["a", "b"])
+        self.assertEqual(ids({"annales": True}), ["a"])
+        self.assertEqual(ids({"sources": ["Y"]}), ["b"])
+        self.assertEqual(ids({"chapter_prefix": "2."}), ["b"])
+        self.assertEqual(ids({}), [])
+
+    def test_label_dans_historique(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = Store(Path(d))
+            r = core.grade_question(s.questions[0], set())
+            self.assertEqual(s.record_session("train", [r], [], 3, "Les annales")["label"], "Les annales")
+            self.assertNotIn("label", s.record_session("train", [r], [], 3))
 
 
 if __name__ == "__main__":
