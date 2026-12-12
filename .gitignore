@@ -2,7 +2,6 @@
 build/
 dist/
 dist-onefile/
-*.spec
 
 # Python
 __pycache__/
